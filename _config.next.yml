@@ -1,0 +1,56 @@
+override: true
+
+scheme: Gemini
+
+language: zh-CN
+
+darkmode: true
+
+menu:
+  home: / || fa fa-home
+  archives: /archives/ || fa fa-archive
+  categories: /categories/ || fa fa-th
+  tags: /tags/ || fa fa-tags
+  about: /about/ || fa fa-user
+
+menu_settings:
+  icons: true
+  badges: true
+
+social:
+  GitHub: https://github.com/MeetPerfect || fab fa-github
+
+social_icons:
+  enable: true
+  icons_only: true
+  transition: true
+
+sidebar:
+  position: left
+  display: post
+  padding: 18
+  offset: 12
+
+avatar:
+  url: /avatar/avatar.webp
+  rounded: true
+  rotated: false
+
+toc:
+  enable: true
+  number: true
+  wrap: true
+
+back2top:
+  enable: true
+  sidebar: false
+  scrollpercent: true
+
+reading_progress:
+  enable: true
+
+bookmarks:
+  enable: false
+
+local_search:
+  enable: false
