@@ -22,7 +22,6 @@ npm run server
 npm run server  # 启动本地预览
 npm run build   # 生成静态文件到 public/
 npm run clean   # 清理生成文件
-npm run deploy  # 生成并部署到远程仓库
 ```
 
 也可以用 Hexo 创建新文章：
@@ -46,15 +45,11 @@ tags:
 
 ## 配置
 
-- `_config.yml`：站点基本信息、永久链接和部署目标
+- `_config.yml`：站点基本信息和永久链接
 - `_config.next.yml`：NexT 主题外观与菜单
 
-## 部署
+## GitHub Pages 部署
 
-部署配置默认使用 SSH 推送至 GitHub 仓库的 `gh-pages` 分支。请先配置好对 GitHub 的 SSH 访问，并在仓库的 GitHub Pages 设置中选择 `gh-pages` 分支作为发布源，然后运行：
+仓库通过 GitHub Actions 自动构建和发布。首次使用时，在仓库 **Settings → Pages → Build and deployment → Source** 中选择 **GitHub Actions**。之后向 `main` 分支推送代码，工作流会构建 Hexo 站点并发布 `public/`。
 
-```bash
-npm run deploy
-```
-
-注意：`main` 分支保存 Hexo 源码；`gh-pages` 分支保存生成后的静态站点。
+`main` 分支保存 Hexo 源码；生成的站点通过 GitHub Pages Actions 部署，不需要手动维护发布分支。
