@@ -140,7 +140,7 @@ public class SpringConfig {
 jdbc.driver=com.mysql.jdbc.Driver
 jdbc.url=jdbc:mysql://localhost:3306/ssm_db
 jdbc.username=root
-jdbc.password=123456
+jdbc.password=${DB_PASSWORD}
 ```
 
 #### 2.3 `jdbcConfig`

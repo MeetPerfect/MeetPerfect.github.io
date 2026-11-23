@@ -1,48 +1,18 @@
 ---
-title: Hello World
+title: 博客启程
 date: 2025-06-28 14:35:31 +08:00
 permalink: /2025/06/28/hello-world/
 categories:
-  - 编程笔记
+  - 博客随笔
 tags:
-  - Java
+  - 博客
 author: MeetPerfect
 ---
 
-## Quick Start
+## 关于这个博客
 
-### Create a new post
-    
-    
-```bash
-$ hexo new "My New Post"
-```
+这里记录编程学习与项目实践中的笔记，主要涉及 Java、Spring 及后端开发。
 
-More info: [Writing](https://hexo.io/docs/writing.html)
+希望通过持续整理，把遇到的问题、解决过程和有用的知识点沉淀下来，也方便日后查阅。
 
-### Run server
-    
-    
-```bash
-$ hexo server
-```
-
-More info: [Server](https://hexo.io/docs/server.html)
-
-### Generate static files
-    
-    
-```bash
-$ hexo generate
-```
-
-More info: [Generating](https://hexo.io/docs/generating.html)
-
-### Deploy to remote sites
-    
-    
-```bash
-$ hexo deploy
-```
-
-More info: [Deployment](https://hexo.io/docs/one-command-deployment.html)
+博客使用 Hexo 和 NexT 构建，内容会随着学习和实践持续更新。
