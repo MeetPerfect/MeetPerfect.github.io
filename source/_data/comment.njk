@@ -1,0 +1,34 @@
+{%- if theme.giscus.enable %}
+<div class="giscus-comments">
+  <div id="giscus-root"></div>
+  <script src="https://giscus.app/client.js"
+          data-repo="{{ theme.giscus.repo }}"
+          data-repo-id="{{ theme.giscus.repo_id }}"
+          data-category="{{ theme.giscus.category }}"
+          data-category-id="{{ theme.giscus.category_id }}"
+          data-mapping="{{ theme.giscus.mapping }}"
+          data-strict="1"
+          data-reactions-enabled="{{ theme.giscus.reactions }}"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="light"
+          data-lang="{{ theme.giscus.lang }}"
+          crossorigin="anonymous"
+          async>
+  </script>
+  <script>
+    (function () {
+      var giscusScript = document.querySelector('script[src="https://giscus.app/client.js"]');
+      if (!giscusScript) return;
+      function syncTheme() {
+        var frame = document.querySelector('#giscus-root iframe');
+        if (!frame) return;
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        frame.contentWindow.postMessage({ giscus: { setConfig: { theme: dark ? 'dark' : 'light' } } }, 'https://giscus.app');
+      }
+      giscusScript.addEventListener('load', syncTheme);
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme);
+    })();
+  </script>
+</div>
+{%- endif %}

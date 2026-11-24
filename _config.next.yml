@@ -64,3 +64,18 @@ favicon:
   small: /favicon-16x16.png
   medium: /favicon-32x32.png
   apple_touch_icon: /apple-touch-icon.png
+
+
+custom_file_path:
+  style: source/_data/custom.styl
+  comment: source/_data/comment.njk
+
+giscus:
+  enable: false
+  repo: MeetPerfect/MeetPerfect.github.io
+  repo_id: R_REPLACE_ME
+  category: Announcements
+  category_id: DIC_REPLACE_ME
+  mapping: pathname
+  lang: zh-CN
+  reactions: 1

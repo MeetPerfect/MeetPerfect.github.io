@@ -6,7 +6,7 @@
     "version": "8.1.2"
   },
   "scripts": {
-    "build": "hexo generate",
+    "build": "hexo clean && hexo generate",
     "clean": "hexo clean",
     "server": "hexo server",
     "start": "hexo server"
