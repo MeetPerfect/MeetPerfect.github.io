@@ -43,6 +43,9 @@ tags:
 ---
 ```
 
+> 注意：`date` / `updated` 不要带时区偏移（如 `+08:00`），Hexo 会按 `_config.yml` 的 `timezone` 配置处理，带偏移会导致时间错 8 小时。
+> 如需在文章页显示"更新时间"，在 Front Matter 中添加 `updated: YYYY-MM-DD HH:mm:ss`（站点配置 `updated_option: empty`，未声明则不显示）。
+
 ## 配置
 
 - `_config.yml`：站点基本信息和永久链接

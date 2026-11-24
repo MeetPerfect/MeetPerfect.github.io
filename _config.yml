@@ -1,7 +1,11 @@
 title: MeetPerfect
-subtitle: ''
-description: ''
+subtitle: 记录学习与思考
+description: MeetPerfect 的个人博客，分享 Java、Spring 等编程笔记与技术思考。
 keywords:
+  - Java
+  - Spring
+  - 编程笔记
+  - 个人博客
 author: MeetPerfect
 language: zh-CN
 timezone: Asia/Shanghai
@@ -62,9 +66,24 @@ meta_generator: true
 
 date_format: YYYY-MM-DD
 time_format: HH:mm:ss
-updated_option: mtime
+updated_option: empty
 
 per_page: 10
 pagination_dir: page
+
+feed:
+  type: atom
+  path: atom.xml
+  limit: 20
+
+sitemap:
+  path: sitemap.xml
+  teardown: false
+
+search:
+  path: search.json
+  field: post
+  content: true
+  format: striptags
 
 theme: next

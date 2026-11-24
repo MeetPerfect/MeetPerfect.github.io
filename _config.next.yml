@@ -11,6 +11,7 @@ menu:
   archives: /archives/ || fa fa-archive
   categories: /categories/ || fa fa-th
   tags: /tags/ || fa fa-tags
+  rss: /atom.xml || fa fa-rss
   about: /about/ || fa fa-user
 
 menu_settings:
@@ -53,4 +54,13 @@ bookmarks:
   enable: false
 
 local_search:
-  enable: false
+  enable: true
+  top_n_per_article: 1
+  unescape: false
+  preload: true
+
+
+favicon:
+  small: /favicon-16x16.png
+  medium: /favicon-32x32.png
+  apple_touch_icon: /apple-touch-icon.png

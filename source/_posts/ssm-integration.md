@@ -1,6 +1,7 @@
 ---
 title: SSM(Spring+SpringMVC+Mybatis)整合
-date: 2025-10-02 22:06:16 +08:00
+date: 2025-10-02 22:06:16
+updated: 2026-11-22 22:12:13
 permalink: /2025/10/02/SSM(Spring+SpringMVC+Mybatis)整合/
 categories:
   - 编程笔记
