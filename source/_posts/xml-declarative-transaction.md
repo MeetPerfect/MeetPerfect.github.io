@@ -36,7 +36,7 @@ create table tbl_account(
 jdbc.driver=com.mysql.cj.jdbc.Driver
 jdbc.url=jdbc:mysql://localhost:3306/table_account
 jdbc.username=root
-jdbc.password=123456
+jdbc.password=${DB_PASSWORD}
 ```
 
 #### xml文件配置
