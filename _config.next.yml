@@ -71,11 +71,11 @@ custom_file_path:
   comment: source/_data/comment.njk
 
 giscus:
-  enable: false
-  repo: MeetPerfect/MeetPerfect.github.io
-  repo_id: R_REPLACE_ME
+  enable: true
+  repo: MeetPerfect/MeetPerfect-comments
+  repo_id: R_kgDOV55pDw
   category: Announcements
-  category_id: DIC_REPLACE_ME
+  category_id: DIC_kwDOV55pD84DL27Q
   mapping: pathname
   lang: zh-CN
   reactions: 1
