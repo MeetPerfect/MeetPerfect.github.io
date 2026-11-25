@@ -4,15 +4,21 @@
 
 ## 环境要求
 
-- Node.js 和 npm
+- Node.js 22.x 和 npm
 - Git
 
 ## 本地运行
 
+项目通过 `.nvmrc` 指定 Node.js 主版本。使用 nvm 时，可在项目根目录运行：
+
 ```bash
-npm install
+nvm install
+nvm use
+npm ci
 npm run server
 ```
+
+如果不使用 nvm，请先安装 Node.js 22，再从项目根目录执行 `npm ci`。
 
 打开 <http://localhost:4000> 预览博客。
 
