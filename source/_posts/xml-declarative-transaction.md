@@ -1,8 +1,9 @@
 ---
-title: xml方式声明式事务案例
+title: XML 方式声明式事务案例
 date: 2025-09-29 10:41:45
 updated: 2026-11-22 22:12:13
-permalink: /2025/09/29/xml方式声明式事务案例/
+permalink: 2025/09/29/xml方式声明式事务案例/
+description: 基于 Spring + MyBatis 的 XML 配置声明式事务案例，涵盖数据库表结构、Druid 数据源、tx:advice 事务通知与 AOP 切入点配置及转账回滚测试。
 categories:
   - 编程笔记
 tags:
@@ -15,13 +16,15 @@ author: MeetPerfect
 表名 `tbl_account`
     
     
-```plaintext
+```sql
 create table tbl_account(
 	id int AUTO_INCREMENT PRIMARY KEY,
     name varchar(10) NOT NULL,
     money double NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 ```
+
+<!-- more -->
 
 ![image-20250929101101625](/xml.assets/image-20250929100732795.png)
 
@@ -32,7 +35,7 @@ create table tbl_account(
 #### `jdbc.properties` 文件，配置 `JDBC` 连接
     
     
-```java
+```properties
 jdbc.driver=com.mysql.cj.jdbc.Driver
 jdbc.url=jdbc:mysql://localhost:3306/table_account
 jdbc.username=root
@@ -42,7 +45,7 @@ jdbc.password=${DB_PASSWORD}
 #### xml文件配置
     
     
-```java
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"

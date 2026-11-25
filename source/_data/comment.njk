@@ -1,33 +1,56 @@
 {%- if theme.giscus.enable %}
 <div class="giscus-comments">
-  <div id="giscus-root"></div>
-  <script src="https://giscus.app/client.js"
-          data-repo="{{ theme.giscus.repo }}"
-          data-repo-id="{{ theme.giscus.repo_id }}"
-          data-category="{{ theme.giscus.category }}"
-          data-category-id="{{ theme.giscus.category_id }}"
-          data-mapping="{{ theme.giscus.mapping }}"
-          data-strict="0"
-          data-reactions-enabled="{{ theme.giscus.reactions }}"
-          data-emit-metadata="0"
-          data-input-position="bottom"
-          data-theme="light"
-          data-lang="{{ theme.giscus.lang }}"
-          crossorigin="anonymous"
-          async>
-  </script>
+  <div class="giscus" id="giscus-root"></div>
   <script>
     (function () {
-      var giscusScript = document.querySelector('script[src="https://giscus.app/client.js"]');
-      if (!giscusScript) return;
-      function syncTheme() {
-        var frame = document.querySelector('#giscus-root iframe');
-        if (!frame) return;
-        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        frame.contentWindow.postMessage({ giscus: { setConfig: { theme: dark ? 'dark' : 'light' } } }, 'https://giscus.app');
+      var root = document.getElementById('giscus-root');
+      if (!root) return;
+
+      var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      function currentTheme() {
+        return darkQuery.matches ? 'dark' : 'light';
       }
-      giscusScript.addEventListener('load', syncTheme);
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme);
+
+      function syncTheme() {
+        var frame = root.querySelector('iframe.giscus-frame');
+        if (!frame || !frame.contentWindow) return;
+        frame.contentWindow.postMessage(
+          { giscus: { setConfig: { theme: currentTheme() } } },
+          'https://giscus.app'
+        );
+      }
+
+      var observer = new MutationObserver(function () {
+        var frame = root.querySelector('iframe.giscus-frame');
+        if (!frame) return;
+        observer.disconnect();
+        frame.addEventListener('load', syncTheme);
+        syncTheme();
+      });
+      observer.observe(root, { childList: true, subtree: true });
+
+      if (typeof darkQuery.addEventListener === 'function') {
+        darkQuery.addEventListener('change', syncTheme);
+      } else if (typeof darkQuery.addListener === 'function') {
+        darkQuery.addListener(syncTheme);
+      }
+
+      var script = document.createElement('script');
+      script.src = 'https://giscus.app/client.js';
+      script.setAttribute('data-repo', '{{ theme.giscus.repo }}');
+      script.setAttribute('data-repo-id', '{{ theme.giscus.repo_id }}');
+      script.setAttribute('data-category', '{{ theme.giscus.category }}');
+      script.setAttribute('data-category-id', '{{ theme.giscus.category_id }}');
+      script.setAttribute('data-mapping', '{{ theme.giscus.mapping }}');
+      script.setAttribute('data-strict', '0');
+      script.setAttribute('data-reactions-enabled', '{{ theme.giscus.reactions }}');
+      script.setAttribute('data-emit-metadata', '0');
+      script.setAttribute('data-input-position', 'bottom');
+      script.setAttribute('data-theme', currentTheme());
+      script.setAttribute('data-lang', '{{ theme.giscus.lang }}');
+      script.setAttribute('crossorigin', 'anonymous');
+      script.async = true;
+      root.parentNode.appendChild(script);
     })();
   </script>
 </div>

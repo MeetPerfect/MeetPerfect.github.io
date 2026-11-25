@@ -1,7 +1,8 @@
 ---
 title: 博客启程
 date: 2025-06-28 14:35:31
-permalink: /2025/06/28/hello-world/
+permalink: 2025/06/28/hello-world/
+description: MeetPerfect 的个人博客启程，记录 Java、Spring 及后端开发的学习笔记与实践总结。
 categories:
   - 博客随笔
 tags:

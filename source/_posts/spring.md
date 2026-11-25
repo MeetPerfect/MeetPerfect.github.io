@@ -1,7 +1,8 @@
 ---
-title: spring的学习
+title: Spring 的学习
 date: 2025-07-01 11:57:07
-permalink: /2025/07/01/spring/
+permalink: 2025/07/01/spring/
+description: 整理 Spring 核心概念，包括 IoC 控制反转、依赖注入（DI）、AOP 面向切面编程、@Transactional 声明式事务与实践建议。
 categories:
   - 编程笔记
 tags:
@@ -12,6 +13,8 @@ author: MeetPerfect
 ## Spring 是什么
 
 Spring 是一套用于构建 Java 应用的框架。它提供对象管理、面向切面编程和事务管理等能力，帮助应用降低组件之间的耦合。
+
+<!-- more -->
 
 ## IoC 与依赖注入
 

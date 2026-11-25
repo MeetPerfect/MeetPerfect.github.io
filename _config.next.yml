@@ -42,6 +42,21 @@ toc:
   number: true
   wrap: true
 
+footer:
+  since: 2025
+
+codeblock:
+  copy_button:
+    enable: true
+    style: mac
+  fold:
+    enable: true
+    height: 500
+  language: true
+
+mediumzoom: true
+preconnect: true
+
 back2top:
   enable: true
   sidebar: false
@@ -57,7 +72,7 @@ local_search:
   enable: true
   top_n_per_article: 1
   unescape: false
-  preload: true
+  preload: false
 
 
 favicon:

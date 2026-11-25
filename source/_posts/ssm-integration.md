@@ -2,7 +2,8 @@
 title: SSM(Spring+SpringMVC+Mybatis)整合
 date: 2025-10-02 22:06:16
 updated: 2026-11-22 22:12:13
-permalink: /2025/10/02/SSM(Spring+SpringMVC+Mybatis)整合/
+permalink: 2025/10/02/SSM(Spring+SpringMVC+Mybatis)整合/
+description: 完整记录 SSM（Spring + SpringMVC + MyBatis）纯注解整合流程，包含 Maven 依赖、父子容器配置、CRUD 接口、统一返回结果、全局异常处理与拦截器。
 categories:
   - 编程笔记
 tags:
@@ -12,14 +13,16 @@ author: MeetPerfect
 
 ## SSM(Spring+SpringMVC+Mybatis)整合
 
-### 1\. 创建 `maven` 工程
+### 1. 创建 `maven` 工程
+
+<!-- more -->
 
 ![](/image-20251002201234878.png)
 
 #### `pom.xml` 文件添加依赖
     
     
-```java
+```xml
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
@@ -112,7 +115,7 @@ author: MeetPerfect
 </project>
 ```
 
-### 2\. `config` 包下的Spring配置
+### 2. `config` 包下的Spring配置
 
 #### 2.1 `springConfig`
     
@@ -137,7 +140,7 @@ public class SpringConfig {
 #### 2.2 `jdbc.properties`
     
     
-```java
+```properties
 jdbc.driver=com.mysql.jdbc.Driver
 jdbc.url=jdbc:mysql://localhost:3306/ssm_db
 jdbc.username=root
@@ -243,10 +246,10 @@ public class SpringMvcConfig implements WebMvcConfigurer {
 }
 ```
 
-### 3\. 数据库表
+### 3. 数据库表
     
     
-```plaintext
+```sql
 create table tbl_book (
 	id int AUTO_INCREMENT PRIMARY KEY,
     type varchar(20) NOT NULL,
@@ -257,7 +260,7 @@ create table tbl_book (
 
 ![image-20251002211209626](/SSM.assets/image-20251002211209626.png)
 
-### 4\. 模块
+### 4. 模块
 
 #### 4.1 `domain`
     
@@ -323,7 +326,7 @@ public interface BookDao {
     @Insert("insert into tbl_book (type, name, description) values (#{type}, #{name}, #{description})")
     public void save(Book book);
 
-    @Update("update tbl_booke set type = #{type}, name = #{name}, description=#{description} where id = #{id}")
+    @Update("update tbl_book set type = #{type}, name = #{name}, description=#{description} where id = #{id}")
     public void update(Book book);
 
     @Delete("delete from tbl_book where id = #{id}")
@@ -467,7 +470,7 @@ public class BookController {
 }
 ```
 
-### 5\. 测试业务层
+### 5. 测试业务层
     
     
 ```java
@@ -492,7 +495,7 @@ public class bookServiceTest {
 }
 ```
 
-### 6.定义 `Controller` 返回结果
+### 6. 定义 `Controller` 返回结果
 
 #### 6.1 `Result`
     
@@ -571,7 +574,7 @@ public class Code {
 }
 ```
 
-### 7\. 异常处理器
+### 7. 异常处理器
 
 #### 7.1 `@RestControllerAdvice`
     
@@ -664,7 +667,7 @@ public class BusinessException extends RuntimeException{
 }
 ```
 
-### 8\. `SpringMvcSupport`
+### 8. `SpringMvcSupport`
 
 过滤访问静态资源
     
@@ -694,7 +697,7 @@ public class SpringMvcSupport extends WebMvcConfigurationSupport {
 }
 ```
 
-### 9\. 拦截器(Interceptor)
+### 9. 拦截器(Interceptor)
     
     
 ```java

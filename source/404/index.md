@@ -1,20 +1,12 @@
 ---
-layout: false
+title: 页面不存在 (404)
 permalink: /404.html
+comments: false
+sitemap: false
 ---
 
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>页面不存在</title>
-  </head>
-  <body>
-    <main style="max-width: 700px; margin: 20vh auto 0; padding: 0 24px; text-align: center;">
-      <h1>404</h1>
-      <p>抱歉，您访问的页面不存在。</p>
-      <p><a href="/">返回首页</a></p>
-    </main>
-  </body>
-</html>
+抱歉，您访问的页面不存在或已被移动。
+
+- [返回首页](/)
+- [浏览文章归档](/archives/)
+- 或点击页面右上角 / 导航栏中的**搜索**查找相关内容
