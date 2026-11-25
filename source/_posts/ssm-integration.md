@@ -17,7 +17,7 @@ author: MeetPerfect
 
 <!-- more -->
 
-![](/image-20251002201234878.png)
+<!-- TODO: 后续补回 SSM 项目结构图片：image-20251002201234878.png -->
 
 #### `pom.xml` 文件添加依赖
     
@@ -258,7 +258,7 @@ create table tbl_book (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 ```
 
-![image-20251002211209626](/SSM.assets/image-20251002211209626.png)
+<!-- TODO: 后续补回 SSM 配置图片：image-20251002211209626.png -->
 
 ### 4. 模块
 

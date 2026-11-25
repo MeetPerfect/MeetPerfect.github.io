@@ -26,11 +26,11 @@ create table tbl_account(
 
 <!-- more -->
 
-![image-20250929101101625](/xml.assets/image-20250929100732795.png)
+<!-- TODO: 后续补回 XML 事务配置图片：image-20250929100732795.png -->
 
 #### 框架结构
 
-![image-20250929103715769](/xml.assets/image-20250929101101625.png)
+<!-- TODO: 后续补回 XML 框架结构图片：image-20250929101101625.png -->
 
 #### `jdbc.properties` 文件，配置 `JDBC` 连接
     
@@ -172,7 +172,7 @@ public class AccountTest {
 
 正常情况下，`Tom`给 `Jerry` 转账成功
 
-![image-20250929100732795](/xml.assets/image-20250929100732795.png)
+<!-- TODO: 后续补回 XML 示例图片：image-20250929100732795.png -->
 
 若给业务层加异常，在有事务的情况下，事务会回滚，否则不回滚(存在 `Tom` 只减钱，`Jerry` 不加钱)；
     
