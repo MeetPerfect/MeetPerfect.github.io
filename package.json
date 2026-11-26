@@ -12,7 +12,9 @@
     "build": "hexo clean && hexo generate",
     "clean": "hexo clean",
     "server": "hexo server",
-    "start": "hexo server"
+    "start": "hexo server",
+    "check": "node tools/validate-site.mjs",
+    "verify": "npm run build && npm run check"
   },
   "dependencies": {
     "hexo": "^8.1.1",

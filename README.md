@@ -27,6 +27,8 @@ npm run server
 ```bash
 npm run server  # 启动本地预览
 npm run build   # 生成静态文件到 public/
+npm run check   # 检查冲突标记、图片和关键生成文件
+npm run verify  # 构建并执行完整站点校验
 npm run clean   # 清理生成文件
 ```
 
