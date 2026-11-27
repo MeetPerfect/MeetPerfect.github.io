@@ -33,7 +33,7 @@ sidebar:
   offset: 12
 
 avatar:
-  url: /avatar/avatar.webp
+  url: /avatar/avatar.png
   rounded: true
   rotated: false
 
