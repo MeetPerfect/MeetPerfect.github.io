@@ -90,6 +90,17 @@ for (const file of sourceFiles.filter((item) => item.endsWith('.md'))) {
       failures.push(`${relative}: missing image ${imageUrl}`);
     }
   }
+
+  const markdownLinkPattern = /\[[^\]]*\]\(([^)\s]+)(?:\s+['"][^)]*['"])?\)/g;
+  for (const match of content.matchAll(markdownLinkPattern)) {
+    if (match.index > 0 && content[match.index - 1] === '!') continue;
+
+    const linkUrl = match[1];
+    if (isExternal(linkUrl) || !linkUrl.startsWith('/')) continue;
+    if (!await hasPublicTarget(linkUrl)) {
+      failures.push(`${relative}: missing internal link target ${linkUrl}`);
+    }
+  }
 }
 
 for (const file of postFiles) {
