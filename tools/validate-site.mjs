@@ -28,23 +28,47 @@ async function exists(file) {
 }
 
 function cleanUrl(value) {
-  return decodeURIComponent(value.split(/[?#]/, 1)[0]);
+  const withoutQuery = value.split(/[?#]/, 1)[0];
+  try {
+    return decodeURIComponent(withoutQuery);
+  } catch {
+    return withoutQuery;
+  }
 }
 
 function isExternal(value) {
   return /^(?:https?:|mailto:|tel:|data:|#|\/\/)/i.test(value);
 }
 
-function publicPathForUrl(value) {
+function publicPathCandidates(value) {
   const clean = cleanUrl(value);
-  if (!clean.startsWith('/')) return null;
+  if (!clean.startsWith('/')) return [];
+
   const relative = clean.slice(1);
   const direct = path.join(publicDir, relative);
-  if (path.extname(relative)) return direct;
-  return path.join(direct, 'index.html');
+  if (path.extname(relative)) return [direct];
+  return [path.join(direct, 'index.html'), `${direct}.html`];
+}
+
+async function hasPublicTarget(value) {
+  const candidates = publicPathCandidates(value);
+  if (candidates.length === 0) return true;
+  for (const candidate of candidates) {
+    if (await exists(candidate)) return true;
+  }
+  return false;
+}
+
+function hasFrontMatterField(frontMatter, field) {
+  return new RegExp(`^${field}:\\s*\\S`, 'm').test(frontMatter);
 }
 
 const sourceFiles = await walk(sourceDir);
+const postFiles = sourceFiles.filter((file) => {
+  const relative = path.relative(sourceDir, file);
+  return relative.startsWith(`_posts${path.sep}`) && file.endsWith('.md');
+});
+
 for (const file of sourceFiles.filter((item) => item.endsWith('.md'))) {
   const content = await readFile(file, 'utf8');
   const relative = path.relative(root, file);
@@ -68,6 +92,23 @@ for (const file of sourceFiles.filter((item) => item.endsWith('.md'))) {
   }
 }
 
+for (const file of postFiles) {
+  const content = await readFile(file, 'utf8');
+  const relative = path.relative(root, file);
+  const frontMatterMatch = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!frontMatterMatch) {
+    failures.push(`${relative}: missing Front Matter`);
+    continue;
+  }
+
+  const frontMatter = frontMatterMatch[1];
+  for (const field of ['title', 'date', 'description', 'categories', 'tags']) {
+    if (!hasFrontMatterField(frontMatter, field)) {
+      failures.push(`${relative}: missing Front Matter field ${field}`);
+    }
+  }
+}
+
 const requiredFiles = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'atom.xml', 'search.json'];
 for (const file of requiredFiles) {
   if (!await exists(path.join(publicDir, file))) {
@@ -80,12 +121,14 @@ if (await exists(publicDir)) {
   for (const file of htmlFiles) {
     const content = await readFile(file, 'utf8');
     const relative = path.relative(root, file);
-    const imagePattern = /<img\b[^>]*\bsrc=["']([^"']+)["']/gi;
-    for (const match of content.matchAll(imagePattern)) {
-      const imageUrl = match[1];
-      const target = publicPathForUrl(imageUrl);
-      if (target && !await exists(target)) {
-        failures.push(`${relative}: generated image is missing ${imageUrl}`);
+    const referencePattern = /(?:href|src)=["']([^"']+)["']/gi;
+
+    for (const match of content.matchAll(referencePattern)) {
+      const reference = match[1];
+      if (isExternal(reference)) continue;
+      if (!reference.startsWith('/')) continue;
+      if (!await hasPublicTarget(reference)) {
+        failures.push(`${relative}: generated reference is missing ${reference}`);
       }
     }
   }
