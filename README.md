@@ -44,12 +44,15 @@ npx hexo new "文章标题"
 ---
 title: 文章标题
 date: 2026-11-22 12:00:00
+description: 简要概括文章主题和内容。
 categories:
   - 编程笔记
 tags:
   - Java
 ---
 ```
+
+新文章会使用 `scaffolds/post.md` 模板，预填日期、摘要和默认分类。发布前请按文章内容修改摘要、分类和标签；可以运行 `npm run verify` 检查构建和站点资源。
 
 > 注意：`date` / `updated` 不要带时区偏移（如 `+08:00`），Hexo 会按 `_config.yml` 的 `timezone` 配置处理，带偏移会导致时间错 8 小时。
 > 如需在文章页显示"更新时间"，在 Front Matter 中添加 `updated: YYYY-MM-DD HH:mm:ss`（站点配置 `updated_option: empty`，未声明则不显示）。
