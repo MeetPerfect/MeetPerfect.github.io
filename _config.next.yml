@@ -55,7 +55,7 @@ codeblock:
   language: true
 
 mediumzoom: true
-preconnect: true
+preconnect: false
 
 back2top:
   enable: true
@@ -80,6 +80,23 @@ favicon:
   medium: /favicon-32x32.png
   apple_touch_icon: /apple-touch-icon.png
 
+theme_color:
+  light: "#356f6c"
+  dark: "#91c9c1"
+
+open_graph:
+  enable: true
+  options:
+    image: /images/og-cover.png
+    twitter_card: summary_large_image
+
+# Self-host the few third-party assets the theme loads, so the site does not
+# depend on cdnjs being reachable from mainland China.
+vendors:
+  fontawesome: /lib/fontawesome/css/all.min.css
+  animate_css: /lib/animate.css/animate.min.css
+  mediumzoom: /lib/medium-zoom/dist/medium-zoom.min.js
+  local_search: /lib/hexo-generator-searchdb/dist/search.js
 
 custom_file_path:
   style: source/_data/custom.styl

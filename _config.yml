@@ -25,6 +25,7 @@ category_dir: categories
 code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
+  - '2025/10/02/SSM(Spring+SpringMVC+Mybatis)整合/index.html'
 
 new_post_name: :title.md
 default_layout: post
