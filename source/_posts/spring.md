@@ -8,6 +8,23 @@ categories:
 tags:
   - Spring
 author: MeetPerfect
+series: Spring 与 SSM 学习路线
+series_order: 1
+series_posts:
+  - title: Spring 的学习
+    url: /2025/07/01/spring/
+    current: true
+  - title: XML 方式声明式事务案例
+    url: /2025/09/29/xml方式声明式事务案例/
+  - title: SSM(Spring+SpringMVC+Mybatis)整合
+    url: /2025/10/02/ssm-integration/
+related:
+  - title: XML 方式声明式事务案例
+    url: /2025/09/29/xml方式声明式事务案例/
+  - title: SSM(Spring+SpringMVC+Mybatis)整合
+    url: /2025/10/02/ssm-integration/
+  - title: 博客启程
+    url: /2025/06/28/hello-world/
 ---
 
 ## Spring 是什么

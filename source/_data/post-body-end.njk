@@ -1,0 +1,31 @@
+{% if page.series %}
+<section class="post-series">
+  <div class="post-series-title">
+    <i class="fa fa-layer-group fa-fw"></i>
+    系列文章：{{ page.series }}
+  </div>
+  <div class="post-series-links">
+    {% for item in page.series_posts %}
+      {% if item.current %}
+        <span class="post-series-link is-current" aria-current="page">{{ loop.index }}. {{ item.title }}</span>
+      {% else %}
+        <a class="post-series-link" href="{{ url_for(item.url) }}">{{ loop.index }}. {{ item.title }}</a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if page.related and page.related.length %}
+<section class="related-posts">
+  <h2><i class="fa fa-signs-post fa-fw"></i> 推荐阅读</h2>
+  <div class="related-post-grid">
+    {% for item in page.related %}
+      <a class="related-post-card" href="{{ url_for(item.url) }}">
+        <span>{{ item.title }}</span>
+        <i class="fa fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

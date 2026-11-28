@@ -110,6 +110,106 @@ body {
   opacity: 0.82;
 }
 
+.post-series,
+.related-posts {
+  margin-top: 2em;
+  padding: 1.2em 1.35em;
+  border: 1px solid rgba(57, 78, 94, 0.1);
+  border-radius: 14px;
+  background: rgba(91, 145, 138, 0.055);
+}
+
+.post-series-title,
+.related-posts h2 {
+  margin: 0 0 0.8em;
+  color: var(--site-accent);
+  font-size: 1.05em;
+  font-weight: 700;
+}
+
+.post-series-links,
+.related-post-grid {
+  display: grid;
+  gap: 0.55em;
+}
+
+.post-series-link,
+.related-post-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 9px;
+  padding: 0.65em 0.8em;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.post-series-link {
+  display: block;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.post-series-link.is-current {
+  color: #fff;
+  background: var(--site-accent);
+}
+
+.related-post-card {
+  border: 1px solid rgba(57, 78, 94, 0.08);
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.post-series-link:not(.is-current):hover,
+.related-post-card:hover {
+  background: rgba(91, 145, 138, 0.14);
+  transform: translateX(3px);
+}
+
+.about-profile {
+  display: flex;
+  align-items: center;
+  gap: 1.25em;
+  margin-bottom: 1.5em;
+  padding: 1.25em;
+  border: 1px solid rgba(57, 78, 94, 0.1);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(91, 145, 138, 0.12), rgba(126, 151, 190, 0.08));
+}
+
+.about-avatar {
+  width: 112px;
+  height: 112px;
+  border: 4px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  box-shadow: 0 10px 24px rgba(34, 52, 68, 0.16);
+  object-fit: cover;
+}
+
+.about-profile h2 {
+  margin-top: 0;
+  border-left: 0;
+  padding-left: 0;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8em;
+  margin: 1em 0;
+}
+
+.about-card {
+  padding: 1em;
+  border: 1px solid rgba(57, 78, 94, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.about-card h3 {
+  margin-top: 0;
+  color: var(--site-accent);
+}
+
 .post-body {
   line-height: 1.9;
 }
@@ -169,6 +269,19 @@ input:focus-visible {
 
   .site-nav {
     border-radius: 0 0 14px 14px;
+  }
+
+  .about-profile {
+    align-items: flex-start;
+  }
+
+  .about-avatar {
+    width: 82px;
+    height: 82px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
   }
 }
 

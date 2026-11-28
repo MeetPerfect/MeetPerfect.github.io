@@ -101,6 +101,7 @@ vendors:
 custom_file_path:
   style: source/_data/custom.styl
   comment: source/_data/comment.njk
+  postBodyEnd: source/_data/post-body-end.njk
 
 giscus:
   enable: true
