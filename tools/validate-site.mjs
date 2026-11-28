@@ -120,7 +120,7 @@ for (const file of postFiles) {
   }
 }
 
-const requiredFiles = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'atom.xml', 'search.json'];
+const requiredFiles = ['index.html', '404.html', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'atom.xml', 'search.json'];
 for (const file of requiredFiles) {
   if (!await exists(path.join(publicDir, file))) {
     failures.push(`public/${file}: generated file is missing`);
