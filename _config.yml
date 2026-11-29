@@ -87,4 +87,13 @@ search:
   content: true
   format: striptags
 
+symbols_count_time:
+  symbols: true
+  time: true
+  total_symbols: false
+  total_time: false
+  exclude_codeblock: false
+  wpm: 275
+  suffix: mins.
+
 theme: next

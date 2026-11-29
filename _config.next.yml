@@ -75,6 +75,20 @@ local_search:
   unescape: false
   preload: false
 
+post_meta:
+  item_text: true
+
+symbols_count_time:
+  separated_meta: true
+  item_text_total: false
+
+busuanzi_count:
+  enable: true
+  total_visitors: false
+  total_views: false
+  post_views: true
+  post_views_icon: far fa-eye
+
 
 favicon:
   small: /favicon-16x16.png
