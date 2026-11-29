@@ -47,6 +47,9 @@ footer:
   since: 2025
 
 codeblock:
+  theme:
+    light: default
+    dark: stackoverflow-dark
   copy_button:
     enable: true
     style: mac

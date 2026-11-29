@@ -549,6 +549,81 @@ body {
   overflow: hidden;
 }
 
+.post-body figure.highlight {
+  border: 1px solid rgba(57, 78, 94, 0.12);
+  box-shadow: 0 10px 24px rgba(34, 52, 68, 0.1);
+}
+
+.post-body .highlight table {
+  table-layout: auto;
+}
+
+.post-body .highlight .gutter {
+  min-width: 2.8em;
+  border-right: 1px solid rgba(127, 127, 127, 0.12);
+  user-select: none;
+}
+
+.post-body .code-lang {
+  z-index: 2;
+  top: 7px;
+  right: 38px;
+  max-width: calc(100% - 80px);
+  border-radius: 999px;
+  padding: 3px 8px;
+  color: var(--highlight-foreground);
+  background: rgba(127, 127, 127, 0.14);
+  font-size: 11px;
+  line-height: 1.2;
+  opacity: 0.78;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.post-body .copy-btn {
+  z-index: 3;
+  min-width: 24px;
+  height: 24px;
+  top: 5px;
+  right: 8px;
+  border: 0;
+  border-radius: 6px;
+  opacity: 0.72;
+  text-align: center;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.post-body .copy-btn:hover,
+.post-body .copy-btn:focus-visible {
+  opacity: 1;
+  background: rgba(127, 127, 127, 0.16);
+}
+
+.post-body .copy-btn.is-copied {
+  color: #3e806f;
+  background: rgba(91, 145, 138, 0.16);
+}
+
+.post-body .highlight-fold {
+  position: relative;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.post-body .expand-btn {
+  z-index: 4;
+  width: 44px;
+  height: 28px;
+  left: 50%;
+  right: auto;
+  bottom: 6px;
+  border-radius: 999px;
+  background: var(--highlight-background);
+  box-shadow: 0 4px 14px rgba(34, 52, 68, 0.14);
+  transform: translateX(-50%);
+}
+
 .post-button .btn {
   border-radius: 999px;
 }
@@ -596,6 +671,14 @@ input:focus-visible {
 
   .project-grid {
     grid-template-columns: 1fr;
+  }
+
+  .post-body .highlight {
+    font-size: 13px;
+  }
+
+  .post-body .code-lang {
+    max-width: calc(100% - 72px);
   }
 
   .post-feedback {

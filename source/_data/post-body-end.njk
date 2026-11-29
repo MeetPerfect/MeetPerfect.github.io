@@ -89,3 +89,63 @@
     });
   })();
 </script>
+
+<script>
+  (function () {
+    function enhanceCodeblocks() {
+      document.querySelectorAll('figure.highlight, .code-container').forEach(function (block) {
+        var button = block.querySelector(':scope > .copy-btn');
+        if (button) {
+          button.setAttribute('type', 'button');
+          button.setAttribute('role', 'button');
+          button.setAttribute('tabindex', '0');
+          button.setAttribute('title', '复制代码');
+          button.setAttribute('aria-label', '复制代码');
+        }
+
+        var language = block.querySelector(':scope > .code-lang');
+        if (language) {
+          language.setAttribute('title', language.textContent + ' 代码');
+        }
+      });
+
+      document.querySelectorAll('.copy-btn').forEach(function (button) {
+        if (button.dataset.enhanced) return;
+        button.dataset.enhanced = 'true';
+
+        function copyFeedback() {
+          setTimeout(function () {
+            var icon = button.querySelector('i');
+            if (!icon) return;
+            if (icon.className.indexOf('fa-check-circle') >= 0) {
+              button.classList.add('is-copied');
+              button.setAttribute('title', '已复制');
+              button.setAttribute('aria-label', '代码已复制');
+              setTimeout(function () {
+                button.classList.remove('is-copied');
+                button.setAttribute('title', '复制代码');
+                button.setAttribute('aria-label', '复制代码');
+              }, 1800);
+            }
+          }, 20);
+        }
+
+        button.addEventListener('click', copyFeedback);
+        button.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            button.click();
+          }
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () {
+        setTimeout(enhanceCodeblocks, 100);
+      });
+    } else {
+      setTimeout(enhanceCodeblocks, 100);
+    }
+  })();
+</script>
