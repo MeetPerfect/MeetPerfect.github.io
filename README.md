@@ -1,5 +1,7 @@
 # MeetPerfect 博客
 
+[English README](README.en.md)
+
 基于 [Hexo](https://hexo.io/) 和 [NexT](https://theme-next.js.org/) 的个人博客。
 
 ## 环境要求
