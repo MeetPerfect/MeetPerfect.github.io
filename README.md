@@ -1,17 +1,18 @@
-# MeetPerfect 博客
+# MeetPerfect Blog
 
-[English README](README.en.md)
+[中文文档](./README.zh-CN.md)
 
-基于 [Hexo](https://hexo.io/) 和 [NexT](https://theme-next.js.org/) 的个人博客。
+A personal technical blog built with [Hexo](https://hexo.io/) and [NexT](https://theme-next.js.org/).
 
-## 环境要求
+## Requirements
 
-- Node.js 22.x 和 npm
+- Node.js 22.x
+- npm
 - Git
 
-## 本地运行
+## Local Development
 
-项目通过 `.nvmrc` 指定 Node.js 主版本。使用 nvm 时，可在项目根目录运行：
+The project pins Node.js 22 through `.nvmrc`. With nvm, run:
 
 ```bash
 nvm install
@@ -20,58 +21,102 @@ npm ci
 npm run server
 ```
 
-如果不使用 nvm，请先安装 Node.js 22，再从项目根目录执行 `npm ci`。
+If nvm is unavailable, install Node.js 22 and then run `npm ci` and `npm run server` from the project root.
 
-打开 <http://localhost:4000> 预览博客。
+Open <http://localhost:4000> to preview the blog.
 
-## 常用命令
-
-```bash
-npm run server  # 启动本地预览
-npm run build   # 生成静态文件到 public/
-npm run check   # 检查冲突标记、图片和关键生成文件
-npm run verify  # 构建并执行完整站点校验
-npm run clean   # 清理生成文件
-```
-
-也可以用 Hexo 创建新文章：
+## Common Commands
 
 ```bash
-npx hexo new "文章标题"
+npm run server  # Start the local preview server
+npm run build   # Generate static files into public/
+npm run check   # Validate links, images, and required generated files
+npm run verify  # Build and run the complete site validation
+npm run clean   # Remove generated files
 ```
 
-文章保存在 `source/_posts/`。文章支持 Markdown 和 Front Matter，例如：
+## Create an Article
+
+Create a post with Hexo:
+
+```bash
+npx hexo new "Article title"
+```
+
+Posts are stored in `source/_posts/`. A typical Front Matter block looks like:
 
 ```yaml
 ---
-title: 文章标题
-date: 2026-11-22 12:00:00
-description: 简要概括文章主题和内容。
+title: Article title
+date: 2026-11-29 12:00:00
+description: A short summary of the article topic.
 categories:
-  - 编程笔记
+  - Technical Notes
 tags:
   - Java
+author: MeetPerfect
 ---
 ```
 
-新文章会使用 `scaffolds/post.md` 模板，预填日期、摘要和默认分类。发布前请按文章内容修改摘要、分类和标签；可以运行 `npm run verify` 检查构建和站点资源。
+The `scaffolds/post.md` template pre-fills useful fields for new posts. Add `<!-- more -->` where the post summary should end on listing pages.
 
-> 注意：`date` / `updated` 不要带时区偏移（如 `+08:00`），Hexo 会按 `_config.yml` 的 `timezone` 配置处理，带偏移会导致时间错 8 小时。
-> 如需在文章页显示"更新时间"，在 Front Matter 中添加 `updated: YYYY-MM-DD HH:mm:ss`（站点配置 `updated_option: empty`，未声明则不显示）。
+Do not add timezone offsets such as `+08:00` to `date` or `updated`. Hexo uses the `timezone` setting from `_config.yml`. To show an update time, add an `updated` field in Front Matter using `YYYY-MM-DD HH:mm:ss`.
 
-## 配置
+## Configuration
 
-- `_config.yml`：站点基本信息和永久链接
-- `_config.next.yml`：NexT 主题外观与菜单
+- `_config.yml`: Hexo site information, permalink rules, feeds, search, and reading metrics.
+- `_config.next.yml`: NexT menu, appearance, comments, favicon, and local assets.
+- `source/_data/custom.styl`: Site-wide visual customizations.
+- `source/_data/post-body-end.njk`: Series navigation, recommended reading, and article feedback.
+- `source/_data/comment.njk`: Giscus comment area and comment guidance.
 
-## 分享封面与本地资源
+## Features
 
-- `source/images/og-cover.png` 是社交分享封面（1200×630），由 `open_graph` 配置注入。修改文案后运行 `python3 tools/generate-og-cover.py` 重新生成（需安装 Pillow）。
-- Font Awesome、animate.css、medium-zoom 和本地搜索脚本已复制到 `source/lib/`，由 `_config.next.yml` 的 `vendors` 指向，避免依赖 cdnjs。
-- 旧 SSM 链接的重定向页位于 `source/2025/10/02/SSM(Spring+SpringMVC+Mybatis)整合/`，通过 `_config.yml` 的 `skip_render` 原样输出，请勿删除。
+- Hexo and NexT responsive blog theme
+- Categories, tags, archives, RSS, sitemap, and local search
+- Article reading time and word count
+- Article page views through Busuanzi
+- Giscus comments with light/dark theme synchronization
+- “Helpful” article feedback stored in browser local storage
+- Project showcase page
+- Self-hosted Font Awesome, animate.css, medium-zoom, and local search assets
+- Mobile layout and reduced-motion accessibility support
 
-## GitHub Pages 部署
+## Social Preview and Static Assets
 
-仓库通过 GitHub Actions 自动构建和发布。首次使用时，在仓库 **Settings → Pages → Build and deployment → Source** 中选择 **GitHub Actions**。之后向 `main` 分支推送代码，工作流会构建 Hexo 站点并发布 `public/`。
+`source/images/og-cover.png` is the social preview image (1200x630) configured by NexT Open Graph settings.
 
-`main` 分支保存 Hexo 源码；生成的站点通过 GitHub Pages Actions 部署，不需要手动维护发布分支。
+To regenerate it after changing its text, run:
+
+```bash
+python3 tools/generate-og-cover.py
+```
+
+Pillow is required by the image generation script.
+
+## Validation
+
+Before committing or deploying:
+
+```bash
+npm run verify
+```
+
+The validation checks unresolved merge markers, article metadata, Markdown images, internal links, generated HTML references, and required output files.
+
+## GitHub Pages Deployment
+
+This repository uses GitHub Actions to build and deploy Hexo.
+
+The workflow:
+
+1. Checks out `main`.
+2. Uses the Node.js version from `.nvmrc`.
+3. Runs `npm ci`.
+4. Runs `npm run verify`.
+5. Disables Jekyll processing with `public/.nojekyll`.
+6. Uploads `public/` to GitHub Pages.
+
+For the first deployment, open the repository **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
+
+Push changes to `main` to trigger deployment. Do not maintain `public/` as a manual publishing branch.
