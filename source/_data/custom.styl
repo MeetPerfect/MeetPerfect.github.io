@@ -210,6 +210,103 @@ body {
   color: var(--site-accent);
 }
 
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1em;
+  margin: 1.4em 0;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+  padding: 1.25em;
+  border: 1px solid rgba(57, 78, 94, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.34);
+  box-shadow: 0 10px 24px rgba(34, 52, 68, 0.07);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.project-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--site-accent);
+  font-size: 1.25em;
+}
+
+.project-status {
+  border-radius: 999px;
+  padding: 0.25em 0.65em;
+  color: #2f6a61;
+  background: rgba(91, 145, 138, 0.14);
+  font-size: 0.65em;
+}
+
+.project-status-learning {
+  color: #806a34;
+  background: rgba(189, 151, 70, 0.16);
+}
+
+.project-status-planned {
+  color: #6b6683;
+  background: rgba(126, 119, 168, 0.14);
+}
+
+.project-card h2 {
+  margin: 0.8em 0 0.55em;
+  border-left: 0;
+  padding-left: 0;
+  font-size: 1.25em;
+}
+
+.project-card p {
+  flex: 1;
+  margin: 0;
+  color: inherit;
+  opacity: 0.86;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+  margin-top: 1em;
+}
+
+.project-tags span {
+  border-radius: 999px;
+  padding: 0.18em 0.55em;
+  color: var(--site-accent);
+  background: rgba(91, 145, 138, 0.1);
+  font-size: 0.78em;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65em;
+  margin-top: 1em;
+}
+
+.project-links a {
+  border: 1px solid rgba(91, 145, 138, 0.24);
+  border-radius: 999px;
+  padding: 0.35em 0.75em;
+  color: var(--site-accent);
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .project-card:hover {
+    border-color: rgba(75, 135, 128, 0.24);
+    box-shadow: 0 16px 34px rgba(34, 52, 68, 0.12);
+    transform: translateY(-3px);
+  }
+}
+
 .post-body {
   line-height: 1.9;
 }
@@ -281,6 +378,10 @@ input:focus-visible {
   }
 
   .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-grid {
     grid-template-columns: 1fr;
   }
 }
