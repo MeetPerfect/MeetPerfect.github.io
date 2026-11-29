@@ -29,3 +29,63 @@
   </div>
 </section>
 {% endif %}
+
+<section class="post-feedback" aria-labelledby="post-feedback-title">
+  <div>
+    <h2 id="post-feedback-title"><i class="fa fa-circle-check fa-fw"></i> 这篇文章是否有帮助？</h2>
+    <p>你的反馈会帮助我持续完善技术笔记。</p>
+  </div>
+  <div class="post-feedback-actions">
+    <button type="button" class="post-feedback-button" data-feedback="helpful">
+      <i class="fa fa-thumbs-up" aria-hidden="true"></i>
+      有帮助
+    </button>
+    <button type="button" class="post-feedback-button" data-feedback="needs-work">
+      <i class="fa fa-comment-dots" aria-hidden="true"></i>
+      需要改进
+    </button>
+  </div>
+  <p class="post-feedback-status" role="status" aria-live="polite"></p>
+</section>
+
+<script>
+  (function () {
+    var section = document.querySelector('.post-feedback');
+    if (!section) return;
+
+    var key = 'post-feedback:' + window.location.pathname;
+    var status = section.querySelector('.post-feedback-status');
+    var buttons = section.querySelectorAll('.post-feedback-button');
+
+    function selected(value) {
+      buttons.forEach(function (button) {
+        var active = button.getAttribute('data-feedback') === value;
+        button.classList.toggle('is-selected', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    var saved = null;
+    try {
+      saved = window.localStorage.getItem(key);
+    } catch (error) {}
+
+    if (saved) {
+      selected(saved);
+      status.textContent = '感谢反馈，已记下你的选择。';
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var value = button.getAttribute('data-feedback');
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (error) {}
+        selected(value);
+        status.textContent = value === 'helpful'
+          ? '谢谢！很高兴这篇文章对你有帮助。'
+          : '谢谢反馈！可以继续在评论区说明需要补充的内容。';
+      });
+    });
+  })();
+</script>
