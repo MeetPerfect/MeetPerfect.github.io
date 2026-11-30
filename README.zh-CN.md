@@ -64,9 +64,8 @@ tags:
 - `_config.yml`：站点基本信息和永久链接
 - `_config.next.yml`：NexT 主题外观与菜单
 
-## 分享封面与本地资源
+## 本地资源
 
-- `source/images/og-cover.png` 是社交分享封面（1200×630），由 `open_graph` 配置注入。修改文案后运行 `python3 tools/generate-og-cover.py` 重新生成（需安装 Pillow）。
 - Font Awesome、animate.css、medium-zoom 和本地搜索脚本已复制到 `source/lib/`，由 `_config.next.yml` 的 `vendors` 指向，避免依赖 cdnjs。
 - 旧 SSM 链接的重定向页位于 `source/2025/10/02/SSM(Spring+SpringMVC+Mybatis)整合/`，通过 `_config.yml` 的 `skip_render` 原样输出，请勿删除。
 

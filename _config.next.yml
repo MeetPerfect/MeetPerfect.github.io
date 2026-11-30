@@ -102,12 +102,6 @@ theme_color:
   light: "#356f6c"
   dark: "#91c9c1"
 
-open_graph:
-  enable: true
-  options:
-    image: /images/og-cover.png
-    twitter_card: summary_large_image
-
 # Self-host the few third-party assets the theme loads, so the site does not
 # depend on cdnjs being reachable from mainland China.
 vendors:

@@ -82,18 +82,6 @@ Do not add timezone offsets such as `+08:00` to `date` or `updated`. Hexo uses t
 - Self-hosted Font Awesome, animate.css, medium-zoom, and local search assets
 - Mobile layout and reduced-motion accessibility support
 
-## Social Preview and Static Assets
-
-`source/images/og-cover.png` is the social preview image (1200x630) configured by NexT Open Graph settings.
-
-To regenerate it after changing its text, run:
-
-```bash
-python3 tools/generate-og-cover.py
-```
-
-Pillow is required by the image generation script.
-
 ## Validation
 
 Before committing or deploying:
