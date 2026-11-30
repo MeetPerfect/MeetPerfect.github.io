@@ -24,8 +24,6 @@ archive_dir: archives
 category_dir: categories
 code_dir: downloads/code
 i18n_dir: :lang
-skip_render:
-  - '2025/10/02/SSM(Spring+SpringMVC+Mybatis)整合/index.html'
 
 new_post_name: :title.md
 default_layout: post
@@ -41,7 +39,7 @@ marked:
   prependRoot: true
   postAsset: true
 relative_link: false
-future: true
+future: false
 syntax_highlighter: highlight.js
 highlight:
   line_number: true
@@ -49,10 +47,6 @@ highlight:
   tab_replace: ''
   wrap: true
   hljs: false
-prismjs:
-  preprocess: true
-  line_number: true
-  tab_replace: ''
 
 index_generator:
   path: ''

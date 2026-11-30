@@ -2,7 +2,7 @@
 title: XML 方式声明式事务案例
 date: 2025-09-29 10:41:45
 updated: 2026-11-22 22:12:13
-permalink: 2025/09/29/xml方式声明式事务案例/
+permalink: 2025/09/29/xml-declarative-transaction/
 description: 基于 Spring + MyBatis 的 XML 配置声明式事务案例，涵盖数据库表结构、Druid 数据源、tx:advice 事务通知与 AOP 切入点配置及转账回滚测试。
 categories:
   - 编程笔记
@@ -15,7 +15,7 @@ series_posts:
   - title: Spring 的学习
     url: /2025/07/01/spring/
   - title: XML 方式声明式事务案例
-    url: /2025/09/29/xml方式声明式事务案例/
+    url: /2025/09/29/xml-declarative-transaction/
     current: true
   - title: SSM(Spring+SpringMVC+Mybatis)整合
     url: /2025/10/02/ssm-integration/

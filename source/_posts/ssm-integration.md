@@ -15,7 +15,7 @@ series_posts:
   - title: Spring 的学习
     url: /2025/07/01/spring/
   - title: XML 方式声明式事务案例
-    url: /2025/09/29/xml方式声明式事务案例/
+    url: /2025/09/29/xml-declarative-transaction/
   - title: SSM(Spring+SpringMVC+Mybatis)整合
     url: /2025/10/02/ssm-integration/
     current: true
@@ -23,7 +23,7 @@ related:
   - title: Spring 的学习
     url: /2025/07/01/spring/
   - title: XML 方式声明式事务案例
-    url: /2025/09/29/xml方式声明式事务案例/
+    url: /2025/09/29/xml-declarative-transaction/
   - title: 博客启程
     url: /2025/06/28/hello-world/
 ---
