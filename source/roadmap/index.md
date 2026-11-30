@@ -38,7 +38,7 @@ comments: false
 
 - [MyBatis 面试笔记：映射、参数与缓存](/roadmap/mybatis-interview/)
 - [SSM 注解整合实践](/2025/10/02/ssm-integration/)
-- [XML 方式声明式事务案例](/2025/09/29/xml方式声明式事务案例/)
+- [XML 方式声明式事务案例](/2025/09/29/xml-declarative-transaction/)
 
 **后续主题**：插件机制、批量写入、N+1 查询和 SQL 性能检查。
 

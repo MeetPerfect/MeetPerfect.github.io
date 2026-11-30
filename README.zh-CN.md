@@ -66,13 +66,12 @@ tags:
 
 ## 学习路线与面试笔记
 
-访问[学习路线](/roadmap/)查看 Java、Spring、MySQL、MyBatis 和算法的文章顺序。每个主题以独立 Markdown 文章维护，路线页负责串联学习顺序，面试笔记统一使用“问题、简答、原理、易错点”的结构。
+访问[学习路线](/roadmap/)查看 Java、Spring、MySQL 和 MyBatis 的文章顺序。每个主题以独立 Markdown 文章维护，路线页负责串联学习顺序，面试笔记统一使用“问题、简答、原理、易错点”的结构。
 
-## 分享封面与本地资源
+## 本地资源与旧链接
 
-- `source/images/og-cover.png` 是社交分享封面（1200×630），由 `open_graph` 配置注入。修改文案后运行 `python3 tools/generate-og-cover.py` 重新生成（需安装 Pillow）。
 - Font Awesome、animate.css、medium-zoom 和本地搜索脚本已复制到 `source/lib/`，由 `_config.next.yml` 的 `vendors` 指向，避免依赖 cdnjs。
-- 旧 SSM 链接的重定向页位于 `source/2025/10/02/SSM(Spring+SpringMVC+Mybatis)整合/`，通过 `_config.yml` 的 `skip_render` 原样输出，请勿删除。
+- 旧链接（SSM、XML 事务两篇）通过文章 Front Matter 的 `alias` 字段交给 `hexo-generator-alias` 生成跳转页，新增旧地址时照此配置即可。
 
 ## GitHub Pages 部署
 

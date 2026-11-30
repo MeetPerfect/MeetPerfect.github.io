@@ -3,6 +3,8 @@ title: SSM(Spring+SpringMVC+Mybatis)整合
 date: 2025-10-02 22:06:16
 updated: 2026-11-22 22:12:13
 permalink: 2025/10/02/ssm-integration/
+alias:
+  - "2025/10/02/SSM(Spring+SpringMVC+Mybatis)整合/index.html"
 description: 完整记录 SSM（Spring + SpringMVC + MyBatis）纯注解整合流程，包含 Maven 依赖、父子容器配置、CRUD 接口、统一返回结果、全局异常处理与拦截器。
 categories:
   - 编程笔记
@@ -15,7 +17,7 @@ series_posts:
   - title: Spring 的学习
     url: /2025/07/01/spring/
   - title: XML 方式声明式事务案例
-    url: /2025/09/29/xml方式声明式事务案例/
+    url: /2025/09/29/xml-declarative-transaction/
   - title: SSM(Spring+SpringMVC+Mybatis)整合
     url: /2025/10/02/ssm-integration/
     current: true
@@ -23,7 +25,7 @@ related:
   - title: Spring 的学习
     url: /2025/07/01/spring/
   - title: XML 方式声明式事务案例
-    url: /2025/09/29/xml方式声明式事务案例/
+    url: /2025/09/29/xml-declarative-transaction/
   - title: 博客启程
     url: /2025/06/28/hello-world/
 ---

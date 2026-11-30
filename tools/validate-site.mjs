@@ -120,6 +120,38 @@ for (const file of postFiles) {
   }
 }
 
+const permalinks = new Map();
+for (const file of postFiles) {
+  const content = await readFile(file, 'utf8');
+  const relative = path.relative(root, file);
+  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!match) continue;
+  const frontMatter = match[1];
+
+  const permalink = frontMatter.match(/^permalink:\s*(\S+)/m)?.[1];
+  if (permalink) {
+    if (/[^\x00-\x7F]/.test(permalink)) {
+      failures.push(`${relative}: permalink should be ASCII only (${permalink})`);
+    }
+    if (permalinks.has(permalink)) {
+      failures.push(`${relative}: duplicate permalink also used by ${permalinks.get(permalink)}`);
+    }
+    permalinks.set(permalink, relative);
+  }
+
+  const urlPattern = /^\s+(?:-\s+)?url:\s*(\S+)/gm;
+  for (const urlMatch of frontMatter.matchAll(urlPattern)) {
+    const url = urlMatch[1];
+    if (isExternal(url) || !url.startsWith('/')) continue;
+    if (/[^\x00-\x7F]/.test(url)) {
+      failures.push(`${relative}: series/related URL should be ASCII only (${url})`);
+    }
+    if (!await hasPublicTarget(url)) {
+      failures.push(`${relative}: series/related URL target is missing ${url}`);
+    }
+  }
+}
+
 const requiredFiles = ['index.html', '404.html', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'atom.xml', 'search.json'];
 for (const file of requiredFiles) {
   if (!await exists(path.join(publicDir, file))) {

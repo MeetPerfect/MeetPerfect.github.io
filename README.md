@@ -87,18 +87,6 @@ Do not add timezone offsets such as `+08:00` to `date` or `updated`. Hexo uses t
 
 Visit the [learning roadmap](/roadmap/) for an ordered guide to technical notes and interview topics. Each topic is maintained as a separate Markdown post; the roadmap page connects the posts into a study sequence.
 
-## Social Preview and Static Assets
-
-`source/images/og-cover.png` is the social preview image (1200x630) configured by NexT Open Graph settings.
-
-To regenerate it after changing its text, run:
-
-```bash
-python3 tools/generate-og-cover.py
-```
-
-Pillow is required by the image generation script.
-
 ## Validation
 
 Before committing or deploying:

@@ -13,6 +13,7 @@ menu:
   tags: /tags/ || fa fa-tags
   roadmap: /roadmap/ || fa fa-route
   projects: /projects/ || fa fa-code
+  links: /links/ || fa fa-link
   rss: /atom.xml || fa fa-rss
   about: /about/ || fa fa-user
 
@@ -38,6 +39,13 @@ avatar:
   url: /avatar/avatar.png
   rounded: true
   rotated: false
+
+creative_commons:
+  license: by-nc-sa
+  size: small
+  sidebar: false
+  post: true
+  language: deed.zh
 
 toc:
   enable: true
@@ -102,12 +110,6 @@ favicon:
 theme_color:
   light: "#356f6c"
   dark: "#91c9c1"
-
-open_graph:
-  enable: true
-  options:
-    image: /images/og-cover.png
-    twitter_card: summary_large_image
 
 # Self-host the few third-party assets the theme loads, so the site does not
 # depend on cdnjs being reachable from mainland China.
