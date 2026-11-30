@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-labelledby="title desc">
+  <title id="title">MyBatis mapper execution flow</title>
+  <desc id="desc">A mapper proxy resolves a mapped statement, binds parameters, executes JDBC, and maps the result.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#f2f7f6"/>
+      <stop offset="1" stop-color="#e4efed"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#356f6c"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="430" rx="24" fill="url(#bg)"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <g fill="#fff" stroke="#7ca9a2" stroke-width="2">
+      <rect x="45" y="140" width="165" height="100" rx="15"/>
+      <rect x="255" y="140" width="165" height="100" rx="15"/>
+      <rect x="465" y="140" width="165" height="100" rx="15"/>
+      <rect x="675" y="140" width="145" height="100" rx="15"/>
+      <rect x="855" y="140" width="110" height="100" rx="15"/>
+    </g>
+    <g fill="#26394a" font-size="18" font-weight="700">
+      <text x="127" y="180">Mapper</text><text x="337" y="180">Mapped SQL</text>
+      <text x="547" y="180">Parameter</text><text x="747" y="180">JDBC</text>
+      <text x="910" y="180">Result</text>
+    </g>
+    <g fill="#52656e" font-size="14">
+      <text x="127" y="207">proxy method</text><text x="337" y="207">namespace + id</text>
+      <text x="547" y="207">PreparedStatement</text><text x="747" y="207">database call</text>
+      <text x="910" y="207">object mapping</text>
+    </g>
+    <g fill="none" stroke="#356f6c" stroke-width="4" marker-end="url(#arrow)">
+      <path d="M215 190h35"/><path d="M425 190h35"/><path d="M635 190h35"/><path d="M825 190h25"/>
+    </g>
+    <rect x="250" y="300" width="500" height="66" rx="14" fill="#356f6c"/>
+    <text x="500" y="340" fill="#fff" font-size="20" font-weight="700">Spring SqlSessionTemplate joins the transaction-bound connection</text>
+    <path d="M548 242v48" stroke="#72938e" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#arrow)"/>
+  </g>
+</svg>

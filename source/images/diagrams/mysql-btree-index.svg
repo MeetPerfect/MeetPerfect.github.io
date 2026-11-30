@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" role="img" aria-labelledby="title desc">
+  <title id="title">InnoDB B+Tree index and row lookup</title>
+  <desc id="desc">A secondary index leaf stores indexed values and primary keys; a primary-key lookup fetches the complete row.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#f2f7f6"/>
+      <stop offset="1" stop-color="#e4efed"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#356f6c"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="470" rx="24" fill="url(#bg)"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="400" y="50" width="200" height="64" rx="14" fill="#356f6c"/>
+    <text x="500" y="90" fill="#fff" font-size="22" font-weight="700">Root page</text>
+    <g fill="#fff" stroke="#7ca9a2" stroke-width="2">
+      <rect x="180" y="165" width="230" height="70" rx="14"/>
+      <rect x="590" y="165" width="230" height="70" rx="14"/>
+      <rect x="95" y="325" width="360" height="82" rx="14"/>
+      <rect x="545" y="325" width="360" height="82" rx="14"/>
+    </g>
+    <g fill="#26394a" font-size="20" font-weight="700">
+      <text x="295" y="208">Secondary index</text><text x="705" y="208">Primary-key index</text>
+      <text x="275" y="360">key value → primary key</text><text x="725" y="360">primary key → full row</text>
+    </g>
+    <g fill="#52656e" font-size="15">
+      <text x="275" y="385">leaf entries, ordered by indexed key</text>
+      <text x="725" y="385">clustered leaf stores row data</text>
+    </g>
+    <g fill="none" stroke="#356f6c" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M450 116 340 157"/><path d="M550 116 660 157"/>
+      <path d="M295 238v72"/><path d="M455 365h75"/>
+    </g>
+    <text x="500" y="440" fill="#52656e" font-size="17">covering index can avoid the second lookup</text>
+  </g>
+</svg>

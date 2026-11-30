@@ -64,6 +64,10 @@ tags:
 - `_config.yml`：站点基本信息和永久链接
 - `_config.next.yml`：NexT 主题外观与菜单
 
+## 学习路线与面试笔记
+
+访问[学习路线](/roadmap/)查看 Java、Spring、MySQL、MyBatis 和算法的文章顺序。每个主题以独立 Markdown 文章维护，路线页负责串联学习顺序，面试笔记统一使用“问题、简答、原理、易错点”的结构。
+
 ## 分享封面与本地资源
 
 - `source/images/og-cover.png` 是社交分享封面（1200×630），由 `open_graph` 配置注入。修改文案后运行 `python3 tools/generate-og-cover.py` 重新生成（需安装 Pillow）。

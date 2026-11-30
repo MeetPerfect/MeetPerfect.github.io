@@ -73,6 +73,7 @@ Do not add timezone offsets such as `+08:00` to `date` or `updated`. Hexo uses t
 ## Features
 
 - Hexo and NexT responsive blog theme
+- A structured learning roadmap for Java, Spring, MySQL, MyBatis, and algorithms
 - Categories, tags, archives, RSS, sitemap, and local search
 - Article reading time and word count
 - Article page views through Busuanzi
@@ -81,6 +82,10 @@ Do not add timezone offsets such as `+08:00` to `date` or `updated`. Hexo uses t
 - Project showcase page
 - Self-hosted Font Awesome, animate.css, medium-zoom, and local search assets
 - Mobile layout and reduced-motion accessibility support
+
+## Learning Roadmap
+
+Visit the [learning roadmap](/roadmap/) for an ordered guide to technical notes and interview topics. Each topic is maintained as a separate Markdown post; the roadmap page connects the posts into a study sequence.
 
 ## Social Preview and Static Assets
 

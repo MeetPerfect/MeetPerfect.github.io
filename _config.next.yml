@@ -11,6 +11,7 @@ menu:
   archives: /archives/ || fa fa-archive
   categories: /categories/ || fa fa-th
   tags: /tags/ || fa fa-tags
+  roadmap: /roadmap/ || fa fa-route
   projects: /projects/ || fa fa-code
   rss: /atom.xml || fa fa-rss
   about: /about/ || fa fa-user
