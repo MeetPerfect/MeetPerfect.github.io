@@ -50,7 +50,7 @@ Spring AOP 通常通过代理对象在目标方法调用前后执行横切逻辑
 
 同一个对象通过 `this.someMethod()` 调用自身方法时，没有重新经过 Spring 代理，因而内部方法上的事务拦截通常不会被触发。
 
-更清晰的处理方式是将不同事务边界拆分到独立 Service，并从外部通过容器注入的 Bean 调用。相关情况见[Spring 事务失效场景与排查实践](/2026/11/28/spring-transaction-practice/)。
+更清晰的处理方式是将不同事务边界拆分到独立 Service，并从外部通过容器注入的 Bean 调用。相关情况见[Spring 事务失效场景与排查实践](/2026/11/29/spring-transaction-practice/)。
 
 ## 事务传播行为怎么选择？
 

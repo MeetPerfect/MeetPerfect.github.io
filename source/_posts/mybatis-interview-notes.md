@@ -66,7 +66,7 @@ MyBatis 为 Mapper 接口生成代理对象。调用接口方法时，框架根�
 
 Spring 将事务管理器绑定的数据源连接用于事务边界内的数据访问。MyBatis 与 Spring 整合后，Mapper 操作可以加入当前 Spring 管理的事务。
 
-事务能否覆盖预期操作，取决于代理调用边界、事务管理器与数据源配置以及异常回滚规则。可结合 [Spring 事务排查笔记](/2026/11/28/spring-transaction-practice/) 和 [SSM 整合实践](/2025/10/02/ssm-integration/) 阅读。
+事务能否覆盖预期操作，取决于代理调用边界、事务管理器与数据源配置以及异常回滚规则。可结合 [Spring 事务排查笔记](/2026/11/29/spring-transaction-practice/) 和 [SSM 整合实践](/2025/10/02/ssm-integration/) 阅读。
 
 ## 常见性能问题从哪里查？
 

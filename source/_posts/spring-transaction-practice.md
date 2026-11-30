@@ -1,6 +1,7 @@
 ---
 title: Spring 事务失效场景与排查实践
 date: 2026-11-29 12:10:00
+permalink: 2026/11/29/spring-transaction-practice/
 description: 从代理机制、方法调用、异常类型和传播行为等角度分析 Spring 事务失效原因，并总结可复用的排查方法。
 categories:
   - 编程笔记

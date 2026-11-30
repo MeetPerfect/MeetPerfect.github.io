@@ -2,6 +2,7 @@
 title: Java 常用集合用法与避坑指南
 date: 2026-11-29 12:20:00
 updated: 2026-11-29 12:20:00
+permalink: 2026/11/29/java-collections/
 description: 总结 List、Map、Set 在日常开发中的选择原则、常用操作、遍历方式与并发集合注意事项。
 categories:
   - 编程笔记

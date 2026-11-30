@@ -19,7 +19,7 @@ comments: false
 
 建议先掌握语言基础，再深入集合和并发工具。
 
-- [Java 常用集合用法与避坑指南](/2026/11/28/java-collections/)
+- [Java 常用集合用法与避坑指南](/2026/11/29/java-collections/)
 - [Java 核心面试问题：语言基础、对象与集合](/roadmap/java-interview/)
 
 **后续主题**：泛型与类型擦除、异常设计、JVM 内存与垃圾回收、线程池和并发容器。
@@ -47,7 +47,7 @@ comments: false
 从容器和代理机制开始，结合事务与 Web 请求处理理解框架边界。
 
 - [Spring 核心概念：IoC、DI、AOP 与事务](/2025/07/01/spring/)
-- [Spring 事务失效场景与排查实践](/2026/11/28/spring-transaction-practice/)
+- [Spring 事务失效场景与排查实践](/2026/11/29/spring-transaction-practice/)
 - [Spring 面试笔记：IoC、AOP 与事务代理](/roadmap/spring-interview/)
 - [Spring 与 SSM 学习路线中的项目整合](/2025/10/02/ssm-integration/)
 

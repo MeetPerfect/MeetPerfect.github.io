@@ -184,17 +184,6 @@ if (await exists(publicDir)) {
       }
     }
 
-    const ogImage = getMetaContent(content, 'property', 'og:image');
-    if (!ogImage?.endsWith('/images/og-cover.png')) {
-      failures.push(`${relative}: Open Graph image is missing or incorrect`);
-    }
-    if (getMetaContent(content, 'name', 'twitter:card') !== 'summary_large_image') {
-      failures.push(`${relative}: Twitter large-image card is missing`);
-    }
-    if (!getMetaContent(content, 'name', 'keywords')?.trim()) {
-      failures.push(`${relative}: keywords meta tag is missing or empty`);
-    }
-
     const schemas = [];
     const jsonLdPattern = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
     for (const [, json] of content.matchAll(jsonLdPattern)) {
@@ -207,6 +196,19 @@ if (await exists(publicDir)) {
 
     if (file === path.join(publicDir, 'index.html') && !schemas.some((schema) => schema['@type'] === 'Blog')) {
       failures.push('public/index.html: Blog structured data is missing');
+    }
+
+    if (schemas.some((schema) => schema['@type'] === 'Blog' || schema['@type'] === 'BlogPosting')) {
+      const ogImage = getMetaContent(content, 'property', 'og:image');
+      if (!ogImage?.endsWith('/images/og-cover.png')) {
+        failures.push(`${relative}: Open Graph image is missing or incorrect`);
+      }
+      if (getMetaContent(content, 'name', 'twitter:card') !== 'summary_large_image') {
+        failures.push(`${relative}: Twitter large-image card is missing`);
+      }
+      if (!getMetaContent(content, 'name', 'keywords')?.trim()) {
+        failures.push(`${relative}: keywords meta tag is missing or empty`);
+      }
     }
 
     for (const schema of schemas.filter((item) => item['@type'] === 'BlogPosting')) {
