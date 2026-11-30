@@ -64,10 +64,10 @@ tags:
 - `_config.yml`：站点基本信息和永久链接
 - `_config.next.yml`：NexT 主题外观与菜单
 
-## 本地资源
+## 本地资源与旧链接
 
 - Font Awesome、animate.css、medium-zoom 和本地搜索脚本已复制到 `source/lib/`，由 `_config.next.yml` 的 `vendors` 指向，避免依赖 cdnjs。
-- 旧 SSM 链接的重定向页位于 `source/2025/10/02/SSM(Spring+SpringMVC+Mybatis)整合/`，通过 `_config.yml` 的 `skip_render` 原样输出，请勿删除。
+- 旧链接（SSM、XML 事务两篇）通过文章 Front Matter 的 `alias` 字段交给 `hexo-generator-alias` 生成跳转页，新增旧地址时照此配置即可。
 
 ## GitHub Pages 部署
 
