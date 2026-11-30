@@ -12,6 +12,7 @@ menu:
   categories: /categories/ || fa fa-th
   tags: /tags/ || fa fa-tags
   projects: /projects/ || fa fa-code
+  links: /links/ || fa fa-link
   rss: /atom.xml || fa fa-rss
   about: /about/ || fa fa-user
 
@@ -37,6 +38,13 @@ avatar:
   url: /avatar/avatar.png
   rounded: true
   rotated: false
+
+creative_commons:
+  license: by-nc-sa
+  size: small
+  sidebar: false
+  post: true
+  language: deed.zh
 
 toc:
   enable: true
