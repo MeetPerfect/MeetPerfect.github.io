@@ -4,8 +4,12 @@ description: MeetPerfect 的个人博客，分享 Java、Spring 等编程笔记�
 keywords:
   - Java
   - Spring
-  - 编程笔记
-  - 个人博客
+  - Spring MVC
+  - MyBatis
+  - MySQL
+  - 数据库
+  - 技术博客
+  - 面试笔记
 author: MeetPerfect
 language: zh-CN
 timezone: Asia/Shanghai

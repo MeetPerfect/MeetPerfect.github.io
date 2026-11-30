@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">MeetPerfect Blog</title>
+  <desc id="desc">A personal technology blog about Java, Spring, databases, and learning.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#203444"/>
+      <stop offset=".58" stop-color="#356f6c"/>
+      <stop offset="1" stop-color="#5a9087"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#c5e4d8" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#c5e4d8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <circle cx="1010" cy="115" r="290" fill="url(#glow)"/>
+  <circle cx="1120" cy="535" r="230" fill="#d9ece7" opacity=".06"/>
+  <path d="M0 500C215 430 345 590 570 510s390-105 630-5v125H0Z" fill="#102532" opacity=".18"/>
+  <g fill="none" stroke="#e6f4f0" stroke-opacity=".2" stroke-width="2">
+    <path d="M760 165h260M760 205h190M760 245h225"/>
+    <circle cx="1030" cy="390" r="78"/>
+    <circle cx="1030" cy="390" r="48"/>
+    <circle cx="1030" cy="390" r="18"/>
+  </g>
+  <g font-family="Arial, PingFang SC, sans-serif">
+    <text x="92" y="260" fill="#fff" font-size="78" font-weight="700">MeetPerfect</text>
+    <text x="98" y="330" fill="#e1f1ee" font-size="38">记录学习与思考</text>
+    <text x="98" y="410" fill="#d4e5e3" font-size="25">Java  ·  Spring  ·  MyBatis  ·  MySQL</text>
+    <rect x="98" y="465" width="116" height="5" rx="3" fill="#a8d7cb"/>
+    <text x="98" y="525" fill="#d4e5e3" font-size="21">技术笔记  /  项目实践  /  持续成长</text>
+  </g>
+</svg>

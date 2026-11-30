@@ -40,6 +40,13 @@ function isExternal(value) {
   return /^(?:https?:|mailto:|tel:|data:|#|\/\/)/i.test(value);
 }
 
+function getMetaContent(html, attribute, value) {
+  const tag = (html.match(/<meta\b[^>]*>/gi) ?? []).find((item) =>
+    new RegExp(`\\b${attribute}\\s*=\\s*["']${value}["']`, 'i').test(item)
+  );
+  return tag?.match(/\bcontent\s*=\s*["']([^"']*)["']/i)?.[1];
+}
+
 function publicPathCandidates(value) {
   const clean = cleanUrl(value);
   if (!clean.startsWith('/')) return [];
@@ -161,6 +168,8 @@ for (const file of requiredFiles) {
 
 if (await exists(publicDir)) {
   const htmlFiles = (await walk(publicDir)).filter((file) => file.endsWith('.html'));
+  let blogPostingCount = 0;
+
   for (const file of htmlFiles) {
     const content = await readFile(file, 'utf8');
     const relative = path.relative(root, file);
@@ -174,6 +183,64 @@ if (await exists(publicDir)) {
         failures.push(`${relative}: generated reference is missing ${reference}`);
       }
     }
+
+    const ogImage = getMetaContent(content, 'property', 'og:image');
+    if (!ogImage?.endsWith('/images/og-cover.png')) {
+      failures.push(`${relative}: Open Graph image is missing or incorrect`);
+    }
+    if (getMetaContent(content, 'name', 'twitter:card') !== 'summary_large_image') {
+      failures.push(`${relative}: Twitter large-image card is missing`);
+    }
+    if (!getMetaContent(content, 'name', 'keywords')?.trim()) {
+      failures.push(`${relative}: keywords meta tag is missing or empty`);
+    }
+
+    const schemas = [];
+    const jsonLdPattern = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
+    for (const [, json] of content.matchAll(jsonLdPattern)) {
+      try {
+        schemas.push(JSON.parse(json));
+      } catch (error) {
+        failures.push(`${relative}: invalid JSON-LD (${error.message})`);
+      }
+    }
+
+    if (file === path.join(publicDir, 'index.html') && !schemas.some((schema) => schema['@type'] === 'Blog')) {
+      failures.push('public/index.html: Blog structured data is missing');
+    }
+
+    for (const schema of schemas.filter((item) => item['@type'] === 'BlogPosting')) {
+      blogPostingCount += 1;
+      if (!schema.headline || !schema.description || !schema.image || !schema.author?.name) {
+        failures.push(`${relative}: BlogPosting structured data is missing required fields`);
+      }
+      if (!schema.image?.endsWith('/images/og-cover.png')) {
+        failures.push(`${relative}: BlogPosting image is missing or incorrect`);
+      }
+      if (!schema.datePublished || Number.isNaN(Date.parse(schema.datePublished))) {
+        failures.push(`${relative}: BlogPosting datePublished is missing or invalid`);
+      }
+      if (!schema.dateModified || Number.isNaN(Date.parse(schema.dateModified))) {
+        failures.push(`${relative}: BlogPosting dateModified is missing or invalid`);
+      }
+
+      const pageId = schema.mainEntityOfPage?.['@id'];
+      try {
+        const pageUrl = new URL(pageId);
+        if (pageUrl.pathname.startsWith('//')) {
+          failures.push(`${relative}: BlogPosting URL contains a duplicate slash`);
+        }
+      } catch {
+        failures.push(`${relative}: BlogPosting URL is missing or invalid`);
+      }
+    }
+  }
+
+  if (!await exists(path.join(publicDir, 'images', 'og-cover.png'))) {
+    failures.push('public/images/og-cover.png: social sharing image is missing');
+  }
+  if (blogPostingCount === 0) {
+    failures.push('Generated pages: BlogPosting structured data is missing');
   }
 }
 

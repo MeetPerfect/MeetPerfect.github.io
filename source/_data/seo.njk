@@ -1,0 +1,47 @@
+{%- if page.tags and page.tags.length %}
+<meta name="keywords" content="{% for tag in page.tags.toArray() %}{{ tag.name }}{% if not loop.last %}, {% endif %}{% endfor %}">
+{%- else %}
+<meta name="keywords" content="Java, Spring, Spring MVC, MyBatis, MySQL, 数据库, 技术博客, 面试笔记">
+{%- endif %}
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MeetPerfect - 记录学习与思考">
+<meta name="twitter:image:alt" content="MeetPerfect - 记录学习与思考">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": {{ config.title | dump | safe }},
+  "url": {{ config.url | dump | safe }},
+  "description": {{ config.description | dump | safe }},
+  "inLanguage": {{ config.language | dump | safe }},
+  "publisher": {
+    "@type": "Person",
+    "name": {{ config.author | dump | safe }},
+    "url": {{ (config.url + '/about/') | dump | safe }}
+  }
+}
+</script>
+
+{%- if page.layout == 'post' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | dump | safe }},
+  "description": {{ (page.description or config.description) | dump | safe }},
+  "image": {{ (config.url + '/images/og-cover.png') | dump | safe }},
+  "datePublished": {{ page.date | dump | safe }},
+  "dateModified": {{ (page.updated or page.date) | dump | safe }},
+  "author": {
+    "@type": "Person",
+    "name": {{ config.author | dump | safe }}
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ (config.url + page.path) | dump | safe }}
+  }
+}
+</script>
+{%- endif %}

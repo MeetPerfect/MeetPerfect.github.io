@@ -111,6 +111,12 @@ theme_color:
   light: "#356f6c"
   dark: "#91c9c1"
 
+open_graph:
+  enable: true
+  options:
+    image: /images/og-cover.png
+    twitter_card: summary_large_image
+
 # Self-host the few third-party assets the theme loads, so the site does not
 # depend on cdnjs being reachable from mainland China.
 vendors:
@@ -120,6 +126,7 @@ vendors:
   local_search: /lib/hexo-generator-searchdb/dist/search.js
 
 custom_file_path:
+  head: source/_data/seo.njk
   style: source/_data/custom.styl
   comment: source/_data/comment.njk
   postBodyEnd: source/_data/post-body-end.njk
