@@ -12,6 +12,8 @@
 
       var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
       function currentTheme() {
+        var forced = document.documentElement.getAttribute('data-theme');
+        if (forced === 'dark' || forced === 'light') return forced;
         return darkQuery.matches ? 'dark' : 'light';
       }
 
@@ -32,6 +34,13 @@
         syncTheme();
       });
       observer.observe(root, { childList: true, subtree: true });
+
+      if (typeof MutationObserver === 'function') {
+        new MutationObserver(syncTheme).observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-theme']
+        });
+      }
 
       if (typeof darkQuery.addEventListener === 'function') {
         darkQuery.addEventListener('change', syncTheme);

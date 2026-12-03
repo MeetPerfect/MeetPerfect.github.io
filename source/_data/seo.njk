@@ -1,3 +1,21 @@
+<script>
+  (function () {
+    var KEY = 'theme-preference';
+    var root = document.documentElement;
+    var stored = null;
+    try {
+      stored = window.localStorage.getItem(KEY);
+    } catch (e) {}
+    if (stored !== 'light' && stored !== 'dark') {
+      stored = null;
+    }
+    var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme = stored || (dark ? 'dark' : 'light');
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+  })();
+</script>
+
 {%- if page.tags and page.tags.length %}
 <meta name="keywords" content="{% for tag in page.tags.toArray() %}{{ tag.name }}{% if not loop.last %}, {% endif %}{% endfor %}">
 {%- else %}

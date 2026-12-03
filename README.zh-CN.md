@@ -63,6 +63,19 @@ tags:
 
 - `_config.yml`：站点基本信息和永久链接
 - `_config.next.yml`：NexT 主题外观与菜单
+- `source/_data/custom.styl`：强调色、卡片、代码块等自定义样式，浅色/暗色各一套变量
+- `source/_data/seo.njk`：结构化数据与主题初始化脚本
+- `source/_data/body-end.njk`：亮暗切换按钮与交互逻辑
+
+## 亮暗模式
+
+站点默认跟随系统 `prefers-color-scheme`，并在菜单末尾提供手动切换项：
+
+- 选择结果写入 `localStorage` 的 `theme-preference`，跨页面、跨会话保持。
+- 未手动选择时，系统主题变化会实时跟随。
+- 切换通过 `html[data-theme]` 加 `color-scheme` 驱动主题的 `light-dark()` 变量；`--highlight-background` 等代码块变量由 `custom.styl` 单独补齐。
+- 首屏由 `<head>` 内联脚本在渲染前设置 `data-theme`，不会出现白屏闪烁。
+
 
 ## 学习路线与面试笔记
 

@@ -6,6 +6,11 @@ language: zh-CN
 
 darkmode: true
 
+# 手动亮暗切换：light-dark() 由 html[data-theme] 的 color-scheme 决定
+lightdark:
+  enable: true
+  check_supports: true
+
 menu:
   home: / || fa fa-home
   archives: /archives/ || fa fa-archive
@@ -130,6 +135,7 @@ custom_file_path:
   style: source/_data/custom.styl
   comment: source/_data/comment.njk
   postBodyEnd: source/_data/post-body-end.njk
+  bodyEnd: source/_data/body-end.njk
 
 giscus:
   enable: true
