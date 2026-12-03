@@ -71,6 +71,7 @@ tags:
 ## 本地资源与旧链接
 
 - Font Awesome、animate.css、medium-zoom 和本地搜索脚本已复制到 `source/lib/`，由 `_config.next.yml` 的 `vendors` 指向，避免依赖 cdnjs。
+- 头像、分享封面和 favicon 可用 `python3 tools/optimize-images.py` 重新压缩；`npm run check` 会校验这些资源的体积预算。
 - 旧链接（SSM、XML 事务两篇）通过文章 Front Matter 的 `alias` 字段交给 `hexo-generator-alias` 生成跳转页，新增旧地址时照此配置即可。
 
 ## GitHub Pages 部署

@@ -95,7 +95,9 @@ Before committing or deploying:
 npm run verify
 ```
 
-The validation checks unresolved merge markers, article metadata, Markdown images, internal links, generated HTML references, and required output files.
+The validation checks unresolved merge markers, article metadata, Markdown images, internal links, generated HTML references, required output files, and asset size budgets.
+
+Raster assets (avatar, social cover, favicons) can be recompressed with `python3 tools/optimize-images.py` after changing them.
 
 ## GitHub Pages Deployment
 

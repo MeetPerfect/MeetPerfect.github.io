@@ -166,6 +166,22 @@ for (const file of requiredFiles) {
   }
 }
 
+const assetBudgets = [
+  ['avatar/avatar.png', 300],
+  ['images/og-cover.png', 300],
+  ['favicon.ico', 20],
+  ['favicon-32x32.png', 10],
+  ['favicon-16x16.png', 5],
+];
+for (const [file, limitKb] of assetBudgets) {
+  const target = path.join(publicDir, file);
+  if (!await exists(target)) continue;
+  const { size } = await stat(target);
+  if (size > limitKb * 1024) {
+    failures.push(`public/${file}: ${Math.round(size / 1024)} KB exceeds ${limitKb} KB budget`);
+  }
+}
+
 if (await exists(publicDir)) {
   const htmlFiles = (await walk(publicDir)).filter((file) => file.endsWith('.html'));
   let blogPostingCount = 0;
