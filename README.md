@@ -66,9 +66,20 @@ Do not add timezone offsets such as `+08:00` to `date` or `updated`. Hexo uses t
 
 - `_config.yml`: Hexo site information, permalink rules, feeds, search, and reading metrics.
 - `_config.next.yml`: NexT menu, appearance, comments, favicon, and local assets.
-- `source/_data/custom.styl`: Site-wide visual customizations.
+- `source/_data/custom.styl`: Site-wide visual customizations with light and dark token sets.
+- `source/_data/seo.njk`: Structured data and the inline theme bootstrap script.
+- `source/_data/body-end.njk`: Light/dark toggle button and its interaction logic.
 - `source/_data/post-body-end.njk`: Series navigation, recommended reading, and article feedback.
 - `source/_data/comment.njk`: Giscus comment area and comment guidance.
+
+## Light and Dark Mode
+
+The site follows the system `prefers-color-scheme` by default and exposes a manual toggle at the end of the menu.
+
+- The choice is stored in `localStorage` under `theme-preference` and persists across pages and sessions.
+- Until a manual choice is made, system theme changes are followed in real time.
+- Switching is driven by `html[data-theme]` plus `color-scheme`, which controls the theme's `light-dark()` variables; code block variables such as `--highlight-background` are completed in `custom.styl`.
+- An inline `<head>` script sets `data-theme` before first paint, so there is no flash.
 
 ## Features
 
@@ -78,6 +89,7 @@ Do not add timezone offsets such as `+08:00` to `date` or `updated`. Hexo uses t
 - Article reading time and word count
 - Article page views through Busuanzi
 - Giscus comments with light/dark theme synchronization
+- Manual light/dark toggle that remembers the choice and stays in sync with Giscus
 - “Helpful” article feedback stored in browser local storage
 - Project showcase page
 - Self-hosted Font Awesome, animate.css, medium-zoom, and local search assets
@@ -95,7 +107,9 @@ Before committing or deploying:
 npm run verify
 ```
 
-The validation checks unresolved merge markers, article metadata, Markdown images, internal links, generated HTML references, and required output files.
+The validation checks unresolved merge markers, article metadata, Markdown images, internal links, generated HTML references, required output files, and asset size budgets.
+
+Raster assets (avatar, social cover, favicons) can be recompressed with `python3 tools/optimize-images.py` after changing them.
 
 ## GitHub Pages Deployment
 

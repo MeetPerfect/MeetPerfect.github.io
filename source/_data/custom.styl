@@ -14,8 +14,9 @@
 .highlight .emphasis { font-style: italic }
 .highlight .strong { font-weight: bold }
 
-/* Code block token colors (dark) - maps bare highlight.js classes to the inlined StackOverflow Dark theme */
-@media (prefers-color-scheme: dark) {
+/* Code block token colors (dark) - maps bare highlight.js classes to the inlined StackOverflow Dark theme.
+   Applied both for explicit [data-theme="dark"] and for system dark when the user has not forced light. */
+highlight-dark-tokens() {
   .highlight .subst { color: #ffffff }
   .highlight .comment { color: #999999 }
   .highlight .keyword, .highlight .selector-tag, .highlight .meta .keyword, .highlight .doctag, .highlight .section { color: #88aece }
@@ -34,17 +35,94 @@
   .highlight .strong { font-weight: bold }
 }
 
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    highlight-dark-tokens()
+  }
+}
+
+:root[data-theme='dark'] {
+  highlight-dark-tokens()
+}
+
 :root {
   --site-accent: #356f6c;
   --site-accent-hover: #245956;
+  --site-surface-strong: rgba(255, 255, 255, 0.38);
+  --site-surface: rgba(255, 255, 255, 0.42);
+  --site-surface-soft: rgba(255, 255, 255, 0.28);
+  --site-surface-input: rgba(255, 255, 255, 0.48);
+  --site-border: rgba(57, 78, 94, 0.1);
+  --site-border-soft: rgba(57, 78, 94, 0.08);
+  --site-shadow: rgba(34, 52, 68, 0.08);
+  --site-avatar-border: rgba(255, 255, 255, 0.9);
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --site-accent: #91c9c1;
     --site-accent-hover: #b1ded7;
+    --site-surface-strong: rgba(255, 255, 255, 0.05);
+    --site-surface: rgba(255, 255, 255, 0.06);
+    --site-surface-soft: rgba(255, 255, 255, 0.04);
+    --site-surface-input: rgba(255, 255, 255, 0.07);
+    --site-border: rgba(255, 255, 255, 0.1);
+    --site-border-soft: rgba(255, 255, 255, 0.07);
+    --site-shadow: rgba(0, 0, 0, 0.38);
+    --site-avatar-border: rgba(255, 255, 255, 0.16);
+    color-scheme: dark;
+  }
+
+  :root:not([data-theme='light']) img {
+    opacity: 0.75;
+  }
+
+  :root:not([data-theme='light']) img:hover {
+    opacity: 0.9;
   }
 }
+
+:root[data-theme='dark'] {
+  --site-accent: #91c9c1;
+  --site-accent-hover: #b1ded7;
+  --site-surface-strong: rgba(255, 255, 255, 0.05);
+  --site-surface: rgba(255, 255, 255, 0.06);
+  --site-surface-soft: rgba(255, 255, 255, 0.04);
+  --site-surface-input: rgba(255, 255, 255, 0.07);
+  --site-border: rgba(255, 255, 255, 0.1);
+  --site-border-soft: rgba(255, 255, 255, 0.07);
+  --site-shadow: rgba(0, 0, 0, 0.38);
+  --site-avatar-border: rgba(255, 255, 255, 0.16);
+  /* highlight variables are not covered by the theme's light-dark() block */
+  --highlight-background: #1c1b1b;
+  --highlight-foreground: #fff;
+  --highlight-gutter-background: #323131;
+  --highlight-gutter-foreground: #e8e8e8;
+  color-scheme: dark;
+}
+
+:root[data-theme='dark'] img {
+  opacity: 0.75;
+}
+
+:root[data-theme='dark'] img:hover {
+  opacity: 0.9;
+}
+
+:root[data-theme='light'] {
+  --highlight-background: #f3f3f3;
+  --highlight-foreground: #444;
+  --highlight-gutter-background: #e1e1e1;
+  --highlight-gutter-foreground: #555;
+  color-scheme: light;
+}
+
+:root[data-theme='light'] img,
+:root[data-theme='light'] img:hover {
+  opacity: 1;
+}
+
 
 body {
   background-image:
@@ -94,8 +172,8 @@ body {
 .main-inner .post-block,
 .main-inner .pagination,
 .sidebar-inner {
-  border: 1px solid rgba(57, 78, 94, 0.08);
-  box-shadow: 0 12px 32px rgba(34, 52, 68, 0.08);
+  border: 1px solid var(--site-border-soft);
+  box-shadow: 0 12px 32px var(--site-shadow);
 }
 
 .posts-expand .post-title-link {
@@ -118,7 +196,7 @@ body {
 .related-posts {
   margin-top: 2em;
   padding: 1.2em 1.35em;
-  border: 1px solid rgba(57, 78, 94, 0.1);
+  border: 1px solid var(--site-border);
   border-radius: 14px;
   background: rgba(91, 145, 138, 0.055);
 }
@@ -150,7 +228,7 @@ body {
 .post-series-link {
   display: block;
   color: inherit;
-  background: rgba(255, 255, 255, 0.38);
+  background: var(--site-surface-strong);
 }
 
 .post-series-link.is-current {
@@ -159,8 +237,8 @@ body {
 }
 
 .related-post-card {
-  border: 1px solid rgba(57, 78, 94, 0.08);
-  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid var(--site-border-soft);
+  background: var(--site-surface);
 }
 
 .post-feedback {
@@ -171,7 +249,7 @@ body {
   gap: 1em;
   margin-top: 2em;
   padding: 1.25em 1.35em;
-  border: 1px solid rgba(57, 78, 94, 0.1);
+  border: 1px solid var(--site-border);
   border-radius: 14px;
   background: linear-gradient(135deg, rgba(91, 145, 138, 0.09), rgba(126, 151, 190, 0.06));
 }
@@ -199,7 +277,7 @@ body {
   border-radius: 999px;
   padding: 0.45em 0.85em;
   color: var(--site-accent);
-  background: rgba(255, 255, 255, 0.48);
+  background: var(--site-surface-input);
   cursor: pointer;
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
@@ -221,7 +299,7 @@ body {
 .comment-guide {
   margin: 1.5em 0 1em;
   padding: 1em 1.2em;
-  border: 1px solid rgba(57, 78, 94, 0.1);
+  border: 1px solid var(--site-border);
   border-radius: 12px;
   background: rgba(91, 145, 138, 0.06);
 }
@@ -251,7 +329,7 @@ body {
   gap: 1.25em;
   margin-bottom: 1.5em;
   padding: 1.25em;
-  border: 1px solid rgba(57, 78, 94, 0.1);
+  border: 1px solid var(--site-border);
   border-radius: 16px;
   background: linear-gradient(135deg, rgba(91, 145, 138, 0.12), rgba(126, 151, 190, 0.08));
 }
@@ -259,9 +337,9 @@ body {
 .about-avatar {
   width: 112px;
   height: 112px;
-  border: 4px solid rgba(255, 255, 255, 0.9);
+  border: 4px solid var(--site-avatar-border);
   border-radius: 50%;
-  box-shadow: 0 10px 24px rgba(34, 52, 68, 0.16);
+  box-shadow: 0 10px 24px var(--site-shadow);
   object-fit: cover;
 }
 
@@ -280,9 +358,9 @@ body {
 
 .about-card {
   padding: 1em;
-  border: 1px solid rgba(57, 78, 94, 0.1);
+  border: 1px solid var(--site-border);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.28);
+  background: var(--site-surface-soft);
 }
 
 .about-card h3 {
@@ -303,16 +381,16 @@ body {
   min-height: 0;
   overflow: hidden;
   padding: 0;
-  border: 1px solid rgba(57, 78, 94, 0.1);
+  border: 1px solid var(--site-border);
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.34);
-  box-shadow: 0 10px 24px rgba(34, 52, 68, 0.07);
+  background: var(--site-surface-soft);
+  box-shadow: 0 10px 24px var(--site-shadow);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .project-preview {
   height: 190px;
-  border-bottom: 1px solid rgba(57, 78, 94, 0.1);
+  border-bottom: 1px solid var(--site-border);
   background: linear-gradient(145deg, #26394a, #3d716c);
 }
 
@@ -519,7 +597,7 @@ body {
 @media (hover: hover) {
   .project-card:hover {
     border-color: rgba(75, 135, 128, 0.24);
-    box-shadow: 0 16px 34px rgba(34, 52, 68, 0.12);
+    box-shadow: 0 16px 34px var(--site-shadow);
     transform: translateY(-3px);
   }
 }
@@ -550,16 +628,26 @@ body {
 
 .post-body .highlight {
   border-radius: 12px;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .post-body figure.highlight {
-  border: 1px solid rgba(57, 78, 94, 0.12);
-  box-shadow: 0 10px 24px rgba(34, 52, 68, 0.1);
+  border: 1px solid var(--site-border);
+  box-shadow: 0 10px 24px var(--site-shadow);
 }
 
 .post-body .highlight table {
-  table-layout: auto;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.post-body .highlight .gutter {
+  width: 3.4em;
+}
+
+.post-body .highlight td.code {
+  overflow-x: auto;
 }
 
 .post-body .highlight .gutter {
@@ -624,7 +712,7 @@ body {
   bottom: 6px;
   border-radius: 999px;
   background: var(--highlight-background);
-  box-shadow: 0 4px 14px rgba(34, 52, 68, 0.14);
+  box-shadow: 0 4px 14px var(--site-shadow);
   transform: translateX(-50%);
 }
 
@@ -646,7 +734,7 @@ input:focus-visible {
 
   .main-inner .post-block:hover {
     border-color: rgba(75, 135, 128, 0.24);
-    box-shadow: 0 18px 38px rgba(34, 52, 68, 0.12);
+    box-shadow: 0 18px 38px var(--site-shadow);
     transform: translateY(-2px);
   }
 }
@@ -708,3 +796,23 @@ input:focus-visible {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Theme toggle: menu item appended by the script in body-end.njk */
+.menu-item-theme {
+  visibility: visible !important;
+}
+
+.menu-item-theme-trigger {
+  cursor: pointer;
+  user-select: none;
+}
+
+.menu-item-theme-trigger i {
+  transition: transform 0.35s ease;
+}
+
+.menu-item-theme-trigger:hover i,
+.menu-item-theme-trigger:focus-visible i {
+  transform: rotate(-20deg);
+}
+

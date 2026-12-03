@@ -1,0 +1,117 @@
+<script>
+  (function () {
+    var KEY = 'theme-preference';
+    var root = document.documentElement;
+    var trigger = null;
+    var icon = null;
+    var label = null;
+    var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    function current() {
+      return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    }
+
+    function syncThemeColor(theme) {
+      var metas = document.querySelectorAll('meta[name="theme-color"]');
+      var color = theme === 'dark' ? '#91c9c1' : '#356f6c';
+      for (var i = 0; i < metas.length; i++) {
+        metas[i].setAttribute('content', color);
+        metas[i].removeAttribute('media');
+      }
+    }
+
+    function paint() {
+      var theme = current();
+      var isDark = theme === 'dark';
+      if (icon) {
+        icon.className = 'fa-solid fa-fw ' + (isDark ? 'fa-sun' : 'fa-moon');
+      }
+      if (label) {
+        label.textContent = isDark ? '浅色模式' : '深色模式';
+      }
+      if (trigger) {
+        trigger.setAttribute('aria-label', isDark ? '切换到浅色模式' : '切换到深色模式');
+        trigger.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        trigger.title = trigger.getAttribute('aria-label');
+      }
+      syncThemeColor(theme);
+    }
+
+    function apply(theme) {
+      root.setAttribute('data-theme', theme);
+      root.style.colorScheme = theme;
+      paint();
+    }
+
+    function build() {
+      var menu = document.querySelector('.main-menu');
+      if (!menu || menu.querySelector('.menu-item-theme')) {
+        return;
+      }
+
+      var item = document.createElement('li');
+      item.className = 'menu-item menu-item-theme';
+
+      trigger = document.createElement('a');
+      trigger.setAttribute('role', 'button');
+      trigger.setAttribute('tabindex', '0');
+      trigger.className = 'menu-item-theme-trigger';
+
+      icon = document.createElement('i');
+      label = document.createElement('span');
+      label.className = 'menu-item-theme-label';
+
+      trigger.appendChild(icon);
+      trigger.appendChild(label);
+      item.appendChild(trigger);
+      menu.appendChild(item);
+
+      trigger.addEventListener('click', function (event) {
+        event.preventDefault();
+        toggle();
+      });
+
+      trigger.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          toggle();
+        }
+      });
+
+      paint();
+    }
+
+    function toggle() {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      try {
+        window.localStorage.setItem(KEY, next);
+      } catch (e) {}
+      apply(next);
+    }
+
+    if (media) {
+      var onSystemChange = function (event) {
+        var stored = null;
+        try {
+          stored = window.localStorage.getItem(KEY);
+        } catch (e) {}
+        if (stored === 'light' || stored === 'dark') {
+          return;
+        }
+        apply(event.matches ? 'dark' : 'light');
+      };
+
+      if (media.addEventListener) {
+        media.addEventListener('change', onSystemChange);
+      } else if (media.addListener) {
+        media.addListener(onSystemChange);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', build);
+    } else {
+      build();
+    }
+  })();
+</script>

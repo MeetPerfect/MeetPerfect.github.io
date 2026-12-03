@@ -63,6 +63,19 @@ tags:
 
 - `_config.yml`：站点基本信息和永久链接
 - `_config.next.yml`：NexT 主题外观与菜单
+- `source/_data/custom.styl`：强调色、卡片、代码块等自定义样式，浅色/暗色各一套变量
+- `source/_data/seo.njk`：结构化数据与主题初始化脚本
+- `source/_data/body-end.njk`：亮暗切换按钮与交互逻辑
+
+## 亮暗模式
+
+站点默认跟随系统 `prefers-color-scheme`，并在菜单末尾提供手动切换项：
+
+- 选择结果写入 `localStorage` 的 `theme-preference`，跨页面、跨会话保持。
+- 未手动选择时，系统主题变化会实时跟随。
+- 切换通过 `html[data-theme]` 加 `color-scheme` 驱动主题的 `light-dark()` 变量；`--highlight-background` 等代码块变量由 `custom.styl` 单独补齐。
+- 首屏由 `<head>` 内联脚本在渲染前设置 `data-theme`，不会出现白屏闪烁。
+
 
 ## 学习路线与面试笔记
 
@@ -71,6 +84,7 @@ tags:
 ## 本地资源与旧链接
 
 - Font Awesome、animate.css、medium-zoom 和本地搜索脚本已复制到 `source/lib/`，由 `_config.next.yml` 的 `vendors` 指向，避免依赖 cdnjs。
+- 头像、分享封面和 favicon 可用 `python3 tools/optimize-images.py` 重新压缩；`npm run check` 会校验这些资源的体积预算。
 - 旧链接（SSM、XML 事务两篇）通过文章 Front Matter 的 `alias` 字段交给 `hexo-generator-alias` 生成跳转页，新增旧地址时照此配置即可。
 
 ## GitHub Pages 部署
