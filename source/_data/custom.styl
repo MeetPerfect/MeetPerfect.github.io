@@ -62,6 +62,12 @@ highlight-dark-tokens() {
   --status-learning-bg: rgba(189, 151, 70, 0.16);
   --status-planned-fg: #6b6683;
   --status-planned-bg: rgba(126, 119, 168, 0.14);
+  --brand-bg-from: #f8f6fa;
+  --brand-bg-to: #eeeaf3;
+  --brand-fg: #45404c;
+  --brand-fg-hover: #302a38;
+  --brand-line: #9a8da8;
+  --brand-shadow: rgba(57, 48, 69, 0.1);
   color-scheme: light;
 }
 
@@ -83,6 +89,12 @@ highlight-dark-tokens() {
     --status-learning-bg: rgba(189, 151, 70, 0.22);
     --status-planned-fg: #b7b1dd;
     --status-planned-bg: rgba(126, 119, 168, 0.24);
+    --brand-bg-from: #221d2b;
+    --brand-bg-to: #312a3d;
+    --brand-fg: #e8e3f0;
+    --brand-fg-hover: #ffffff;
+    --brand-line: #8d80a0;
+    --brand-shadow: rgba(0, 0, 0, 0.42);
     color-scheme: dark;
   }
 
@@ -112,6 +124,12 @@ highlight-dark-tokens() {
   --status-learning-bg: rgba(189, 151, 70, 0.22);
   --status-planned-fg: #b7b1dd;
   --status-planned-bg: rgba(126, 119, 168, 0.24);
+  --brand-bg-from: #221d2b;
+  --brand-bg-to: #312a3d;
+  --brand-fg: #e8e3f0;
+  --brand-fg-hover: #ffffff;
+  --brand-line: #8d80a0;
+  --brand-shadow: rgba(0, 0, 0, 0.42);
   /* highlight variables are not covered by the theme's light-dark() block */
   --highlight-background: #1c1b1b;
   --highlight-foreground: #fff;
@@ -149,9 +167,9 @@ body {
 }
 
 .site-brand-container {
-  background: linear-gradient(140deg, #f8f6fa 0%, #eeeaf3 100%);
+  background: linear-gradient(140deg, var(--brand-bg-from) 0%, var(--brand-bg-to) 100%);
   border-radius: 0 0 18px 18px;
-  box-shadow: 0 12px 28px rgba(57, 48, 69, 0.1);
+  box-shadow: 0 12px 28px var(--brand-shadow);
 }
 
 .site-brand-container .brand,
@@ -159,15 +177,15 @@ body {
 .site-brand-container .site-subtitle,
 .site-brand-container .site-nav-search,
 .site-brand-container .site-nav-toggle {
-  color: #45404c;
+  color: var(--brand-fg);
 }
 
 .site-brand-container .logo-line {
-  background: #9a8da8;
+  background: var(--brand-line);
 }
 
 .site-brand-container .brand:hover {
-  color: #302a38;
+  color: var(--brand-fg-hover);
 }
 
 .site-nav {
