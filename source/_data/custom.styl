@@ -56,6 +56,12 @@ highlight-dark-tokens() {
   --site-border-soft: rgba(57, 78, 94, 0.08);
   --site-shadow: rgba(34, 52, 68, 0.08);
   --site-avatar-border: rgba(255, 255, 255, 0.9);
+  --status-done-fg: #2f6a61;
+  --status-done-bg: rgba(91, 145, 138, 0.14);
+  --status-learning-fg: #806a34;
+  --status-learning-bg: rgba(189, 151, 70, 0.16);
+  --status-planned-fg: #6b6683;
+  --status-planned-bg: rgba(126, 119, 168, 0.14);
   color-scheme: light;
 }
 
@@ -71,6 +77,12 @@ highlight-dark-tokens() {
     --site-border-soft: rgba(255, 255, 255, 0.07);
     --site-shadow: rgba(0, 0, 0, 0.38);
     --site-avatar-border: rgba(255, 255, 255, 0.16);
+    --status-done-fg: #8fd8cb;
+    --status-done-bg: rgba(91, 145, 138, 0.24);
+    --status-learning-fg: #e3c37f;
+    --status-learning-bg: rgba(189, 151, 70, 0.22);
+    --status-planned-fg: #b7b1dd;
+    --status-planned-bg: rgba(126, 119, 168, 0.24);
     color-scheme: dark;
   }
 
@@ -94,6 +106,12 @@ highlight-dark-tokens() {
   --site-border-soft: rgba(255, 255, 255, 0.07);
   --site-shadow: rgba(0, 0, 0, 0.38);
   --site-avatar-border: rgba(255, 255, 255, 0.16);
+  --status-done-fg: #8fd8cb;
+  --status-done-bg: rgba(91, 145, 138, 0.24);
+  --status-learning-fg: #e3c37f;
+  --status-learning-bg: rgba(189, 151, 70, 0.22);
+  --status-planned-fg: #b7b1dd;
+  --status-planned-bg: rgba(126, 119, 168, 0.24);
   /* highlight variables are not covered by the theme's light-dark() block */
   --highlight-background: #1c1b1b;
   --highlight-foreground: #fff;
@@ -474,32 +492,82 @@ body {
   font-weight: 700;
 }
 
+.project-preview-ai {
+  background: linear-gradient(145deg, #26314f, #4a3f7a);
+}
+
+.preview-notes {
+  display: grid;
+  gap: 6px;
+  height: calc(100% - 28px);
+  align-content: center;
+  padding: 10px 18px;
+}
+
+.preview-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 5px 10px;
+  color: #eef1fb;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 0.76em;
+}
+
+.preview-note b {
+  margin-right: auto;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.preview-note span {
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.9em;
+  font-weight: 700;
+}
+
+.preview-note .svc-anthropic {
+  color: #ffd9c4;
+  background: rgba(217, 119, 87, 0.3);
+}
+
+.preview-note .svc-openai {
+  color: #c6f1e2;
+  background: rgba(16, 163, 127, 0.28);
+}
+
 .project-preview-java {
   background: linear-gradient(145deg, #22543d, #56a47a);
 }
 
 .preview-code {
   display: grid;
-  gap: 9px;
-  width: 72%;
-  margin: 24px auto 0;
-  padding: 16px;
+  gap: 7px;
+  width: 76%;
+  margin: 14px auto 0;
+  padding: 12px 14px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 10px;
   color: #eff8f2;
   background: rgba(20, 45, 35, 0.42);
   font-family: monospace;
-  font-size: 0.78em;
+  font-size: 0.76em;
 }
 
-.preview-code code {
+/* Specificity must beat `.post-body :not(pre) > code` used for inline code */
+.project-grid .preview-code code {
   display: flex;
   justify-content: space-between;
+  border-radius: 0;
+  padding: 0;
   color: #eff8f2;
   background: transparent;
 }
 
-.preview-code code span {
+.project-grid .preview-code code span {
   color: #cde8d7;
   opacity: 0.75;
 }
@@ -522,19 +590,19 @@ body {
 .project-status {
   border-radius: 999px;
   padding: 0.25em 0.65em;
-  color: #2f6a61;
-  background: rgba(91, 145, 138, 0.14);
+  color: var(--status-done-fg);
+  background: var(--status-done-bg);
   font-size: 0.65em;
 }
 
 .project-status-learning {
-  color: #806a34;
-  background: rgba(189, 151, 70, 0.16);
+  color: var(--status-learning-fg);
+  background: var(--status-learning-bg);
 }
 
 .project-status-planned {
-  color: #6b6683;
-  background: rgba(126, 119, 168, 0.14);
+  color: var(--status-planned-fg);
+  background: var(--status-planned-bg);
 }
 
 .project-card h2 {

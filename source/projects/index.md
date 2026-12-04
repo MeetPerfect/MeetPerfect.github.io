@@ -41,6 +41,48 @@ comments: false
   </section>
 
   <section class="project-card">
+    <div class="project-preview project-preview-ai" aria-hidden="true">
+      <div class="preview-window-bar"><span></span><span></span><span></span></div>
+      <div class="preview-notes">
+        <div class="preview-note">
+          <b>2026-12-04</b>
+          <span class="svc-anthropic">Anthropic</span>
+          <span class="svc-openai">OpenAI</span>
+        </div>
+        <div class="preview-note">
+          <b>2026-12-01</b>
+          <span class="svc-openai">OpenAI</span>
+        </div>
+        <div class="preview-note">
+          <b>2026-11-28</b>
+          <span class="svc-anthropic">Anthropic</span>
+          <span class="svc-openai">OpenAI</span>
+        </div>
+      </div>
+    </div>
+    <div class="project-card-body">
+      <div class="project-card-header">
+        <i class="fa-solid fa-robot" aria-hidden="true"></i>
+        <span class="project-status">持续更新</span>
+      </div>
+      <h2>AI 技术学习笔记</h2>
+      <p>自动抓取 Anthropic 与 OpenAI 官方技术博客，每 3 天整理一期 Markdown 笔记，提炼核心要点、技术关键词与工程启示。</p>
+      <ul class="project-features">
+        <li>双信源按发布时间倒序混排，每期附篇数与来源分布</li>
+        <li>每篇包含内容要点、关键词与工程启示三个部分</li>
+        <li>同步产出飞书云文档，方便移动端阅读</li>
+      </ul>
+      <div class="project-tags">
+        <span>RSS</span><span>Markdown</span><span>自动化</span><span>飞书</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/MeetPerfect/ai-learning-notes" class="project-primary-link">查看仓库</a>
+        <a href="https://github.com/MeetPerfect/ai-learning-notes/tree/main/notes">浏览笔记</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-card">
     <div class="project-preview project-preview-ssm" aria-hidden="true">
       <div class="preview-window-bar"><span></span><span></span><span></span></div>
       <div class="preview-stack">
