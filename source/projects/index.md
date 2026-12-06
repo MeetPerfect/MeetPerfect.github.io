@@ -83,6 +83,35 @@ comments: false
   </section>
 
   <section class="project-card">
+    <div class="project-preview project-preview-shortlink" aria-hidden="true">
+      <div class="preview-window-bar"><span></span><span></span><span></span></div>
+      <div class="preview-shortlink">
+        <div><b>POST</b><span>/api/v1/links</span></div>
+        <div><b>GET</b><span>/{code} &rarr; 302</span></div>
+      </div>
+    </div>
+    <div class="project-card-body">
+      <div class="project-card-header">
+        <i class="fa-brands fa-golang" aria-hidden="true"></i>
+        <span class="project-status">v1 已完成</span>
+      </div>
+      <h2>Go 短链接服务</h2>
+      <p>使用 Go 标准库实现的轻量短链接服务，采用 Handler、Service、Store 分层设计，覆盖短链创建、跳转与统计。</p>
+      <ul class="project-features">
+        <li>支持随机或自定义短码、过期时间与点击统计</li>
+        <li>包含并发安全内存存储、限流中间件与优雅退出</li>
+        <li>零第三方依赖，提供单元测试与健康检查接口</li>
+      </ul>
+      <div class="project-tags">
+        <span>Go</span><span>HTTP</span><span>REST API</span><span>并发安全</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/MeetPerfect/go-shortlink" class="project-primary-link">查看仓库</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-card">
     <div class="project-preview project-preview-ssm" aria-hidden="true">
       <div class="preview-window-bar"><span></span><span></span><span></span></div>
       <div class="preview-stack">
