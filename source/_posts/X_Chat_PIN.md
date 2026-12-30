@@ -1,3 +1,16 @@
+---
+title: X Chat（私信）4 位 PIN 设置与网页版使用指南
+date: 2026-12-29 22:53:51
+permalink: 2026/12/29/x-chat-pin/
+description: 介绍 X Chat 4 位 PIN 的用途、手机端设置方式及网页版访问方法。
+categories:
+  - 博客随笔
+tags:
+  - X Chat
+  - PIN
+author: MeetPerfect
+---
+
 # X Chat（私信）4 位 PIN 设置与网页版使用指南
 
 ## 一、问题背景
